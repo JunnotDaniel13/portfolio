@@ -14,6 +14,8 @@ export const messages = {
     education: 'Education',
     contact: 'Contact',
     contactMe: 'Me contacter',
+    seo: 'SEO services',
+    portfolio: 'Portfolio',
     menu: 'Menu',
     theme: 'Theme',
     system: 'System',
@@ -75,6 +77,8 @@ export const messages = {
     imageAlt: 'Portrait of Jerenason Junnot Daniel',
     first: 'I’m Jerenason Junnot Daniel, a full-stack web developer with {years}+ years of experience designing, deploying and maintaining scalable web applications across renewable energy and SaaS. I’m proficient in TypeScript, React, Next.js, Node.js and FastAPI.',
     second: 'I deliver end-to-end features, from dynamic simulation engines to automated notification services and administrative portals, and I’m currently advancing my software design skills through BYU-Pathway Worldwide. I’m self-driven and committed to making the web more accessible.',
+    seo: 'I also audit and fix technical SEO, with a focus on React and Next.js sites.',
+    seoLink: 'See my technical SEO services',
   },
   skills: {
     languages: 'Languages',

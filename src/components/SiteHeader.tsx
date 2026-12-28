@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link } from '@tanstack/react-router'
-import { personal, sections } from '~/data/portfolio'
-import { useCopy, type Locale, type MessageKey } from '~/i18n/config'
+import { personal } from '~/data/portfolio'
+import { localePath, useCopy, type Locale } from '~/i18n/config'
 import { themeStorageKey, type ThemeChoice } from '~/theme'
 
 function EnvelopeIcon() {
@@ -13,10 +13,12 @@ function MenuIcon({ open }: { open: boolean }) {
   return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d={open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} /></svg>
 }
 
-export function SiteHeader({ locale }: { locale: Locale }) {
+type NavItem = { id: string; number: string; label: string }
+
+export function SiteHeader({ locale, page, items }: { locale: Locale; page: 'home' | 'seo'; items: NavItem[] }) {
   const t = useCopy()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [active, setActive] = useState('work')
+  const [active, setActive] = useState(items[0]?.id)
   const [theme, setTheme] = useState<ThemeChoice>('system')
   const menuRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -72,15 +74,16 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     }
   }, [menuOpen])
 
+  const itemIds = items.map(({ id }) => id).join(' ')
   useEffect(() => {
-    const elements = sections.map(({ id }) => document.getElementById(id)).filter((element): element is HTMLElement => Boolean(element))
+    const elements = itemIds.split(' ').map((id) => document.getElementById(id)).filter((element): element is HTMLElement => Boolean(element))
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
       if (visible[0]?.target.id) setActive(visible[0].target.id)
     }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 })
     elements.forEach((element) => observer.observe(element))
     return () => observer.disconnect()
-  }, [])
+  }, [itemIds])
 
   function focusSection(event: MouseEvent<HTMLAnchorElement>, id: string) {
     event.preventDefault()
@@ -100,7 +103,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   }
 
   const otherLocale = locale === 'fr' ? 'en' : 'fr'
-  const languageLink = <Link className="lang" to="/{-$locale}" params={{ locale: otherLocale === 'fr' ? 'fr' : undefined }} lang={otherLocale} hrefLang={otherLocale}>{otherLocale === 'fr' ? 'Français' : 'English'}</Link>
+  const homeHref = page === 'home' ? '#top' : localePath(locale)
+  const languageLink = <Link className="lang" to={page === 'seo' ? '/{-$locale}/seo' : '/{-$locale}'} params={{ locale: otherLocale === 'fr' ? 'fr' : undefined }} lang={otherLocale} hrefLang={otherLocale}>{otherLocale === 'fr' ? 'Français' : 'English'}</Link>
   const themeGroup = (id: string) => (
     <div role="group" aria-labelledby={id} className="theme-control js-only">
       <div className="legend" id={id}>{t('nav.theme')}</div>
@@ -111,18 +115,24 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       </div>
     </div>
   )
-  const sectionLinks = (onNavigate = false) => sections.map(({ id, number }) => (
+  const sectionLinks = (onNavigate = false) => <>{items.map(({ id, number, label }) => (
     <li key={id}>
       <a href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={onNavigate ? (event) => focusSection(event, id) : undefined}>
-        <span className="n" aria-hidden="true">{number}</span><span>{t(`nav.${id}` as MessageKey)}</span>
+        <span className="n" aria-hidden="true">{number}</span><span>{label}</span>
       </a>
     </li>
-  ))
+  ))}
+    <li>
+      <Link to={page === 'seo' ? '/{-$locale}' : '/{-$locale}/seo'} params={{ locale: locale === 'fr' ? 'fr' : undefined }} activeOptions={{ exact: true }}>
+        <span className="n" aria-hidden="true">→</span><span>{t(page === 'seo' ? 'nav.portfolio' : 'nav.seo')}</span>
+      </Link>
+    </li>
+  </>
 
   return (
     <>
       <header className="rail">
-        <a className="name" href="#top" aria-label={t('nav.home')}>{personal.name}</a>
+        <a className="name" href={homeHref} aria-label={t('nav.home')}>{personal.name}</a>
         <nav aria-label={t('nav.sections')}><ul>{sectionLinks(true)}</ul></nav>
         <div className="ctl">
           <a className="btn" href="#contact" onClick={(event) => focusSection(event, 'contact')}>{locale === 'fr' ? t('nav.contactMe') : t('nav.contact')}</a>
@@ -132,7 +142,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       </header>
 
       <header className="bar" ref={barRef}>
-        <a className="logo" href="#top" aria-label={t('nav.monogram')}><span className="full">{personal.name}</span><span className="jd" aria-hidden="true">JD</span></a>
+        <a className="logo" href={homeHref} aria-label={t('nav.monogram')}><span className="full">{personal.name}</span><span className="jd" aria-hidden="true">JD</span></a>
         <nav aria-label={t('nav.language')} className="bar-language">{languageLink}</nav>
         <a className="btn-i contact-shortcut" href="#contact" aria-label={locale === 'fr' ? t('nav.contactMe') : t('nav.contact')} onClick={(event) => focusSection(event, 'contact')}><EnvelopeIcon /><span className="contact-label">{locale === 'fr' ? t('nav.contactMe') : t('nav.contact')}</span></a>
         <button ref={toggleRef} className="btn-i menu-toggle js-only" type="button" aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={t('nav.menu')} onClick={() => setMenuOpen((open) => !open)}><MenuIcon open={menuOpen} /></button>

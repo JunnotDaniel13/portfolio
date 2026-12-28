@@ -6,7 +6,7 @@ import { contactSchema, type ContactErrors, type ContactField, type ContactValue
 import { sendContact } from '~/server/contact.functions'
 import { contactCapture } from '~/lib/contact-capture'
 import { useCopy, type Locale } from '~/i18n/config'
-import type { ContactStatus } from './PortfolioPage'
+import type { ContactStatus } from './ContactPanel'
 
 type Props = {
   locale: Locale

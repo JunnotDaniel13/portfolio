@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ContactSubmitRouteImport } from './routes/contact-submit'
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
+import { Route as Char123LocaleChar125SeoRouteImport } from './routes/{-$locale}/seo'
 
 const ContactSubmitRoute = ContactSubmitRouteImport.update({
   id: '/contact-submit',
@@ -23,30 +24,39 @@ const Char123LocaleChar125IndexRoute =
     path: '/{-$locale}/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const Char123LocaleChar125SeoRoute = Char123LocaleChar125SeoRouteImport.update({
+  id: '/{-$locale}/seo',
+  path: '/{-$locale}/seo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/contact-submit': typeof ContactSubmitRoute
+  '/{-$locale}/seo': typeof Char123LocaleChar125SeoRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRoutesByTo {
   '/contact-submit': typeof ContactSubmitRoute
+  '/{-$locale}/seo': typeof Char123LocaleChar125SeoRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/contact-submit': typeof ContactSubmitRoute
+  '/{-$locale}/seo': typeof Char123LocaleChar125SeoRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/contact-submit' | '/{-$locale}/'
+  fullPaths: '/contact-submit' | '/{-$locale}/seo' | '/{-$locale}/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/contact-submit' | '/{-$locale}'
-  id: '__root__' | '/contact-submit' | '/{-$locale}/'
+  to: '/contact-submit' | '/{-$locale}/seo' | '/{-$locale}'
+  id: '__root__' | '/contact-submit' | '/{-$locale}/seo' | '/{-$locale}/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   ContactSubmitRoute: typeof ContactSubmitRoute
+  Char123LocaleChar125SeoRoute: typeof Char123LocaleChar125SeoRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
 }
 
@@ -66,11 +76,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/{-$locale}/seo': {
+      id: '/{-$locale}/seo'
+      path: '/{-$locale}/seo'
+      fullPath: '/{-$locale}/seo'
+      preLoaderRoute: typeof Char123LocaleChar125SeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   ContactSubmitRoute: ContactSubmitRoute,
+  Char123LocaleChar125SeoRoute: Char123LocaleChar125SeoRoute,
   Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
 }
 export const routeTree = rootRouteImport

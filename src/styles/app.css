@@ -10,6 +10,7 @@
 @import './sections/education.css';
 @import './sections/about.css';
 @import './sections/contact.css';
+@import './sections/seo.css';        /* /seo page */
 @import './sections/footer.css';
 @import './sections/error.css';
 @import './sections/a11y.css';       /* forced-colors and print overrides, always last */

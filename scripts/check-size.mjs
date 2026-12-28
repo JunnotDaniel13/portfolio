@@ -13,15 +13,29 @@ function one(prefix) {
   return matches[0]
 }
 const entry = one('index-')
-const route = one('_-_locale_-')
 const contact = one('ContactForm-')
-const firstLoads = ['en-', 'fr-'].map((prefix) => {
-  const catalog = one(prefix)
-  return { catalog, bytes: sizes.get(entry) + sizes.get(route) + sizes.get(catalog) }
-})
-for (const { catalog, bytes } of firstLoads) console.log(`first load (${catalog}): ${bytes} bytes gz = ${entry} + ${route} + ${catalog}`)
+// Everything a page downloads before it is interactive: the entry, its route chunk, its copy, and every chunk those
+// import statically. Shared chunks are followed so that splitting code cannot hide bytes from this gate.
+async function firstLoad(roots) {
+  const seen = new Set()
+  const queue = [...roots]
+  while (queue.length) {
+    const file = queue.pop()
+    if (seen.has(file)) continue
+    seen.add(file)
+    const code = await readFile(path.join(assets, file), 'utf8')
+    for (const [, dependency] of code.matchAll(/(?:from|import)\s*["'`]\.\/([^"'`]+\.js)["'`]/g)) queue.push(dependency)
+  }
+  return { chunks: [...seen], bytes: [...seen].reduce((sum, file) => sum + sizes.get(file), 0) }
+}
+const pages = {}
+for (const locale of ['en', 'fr']) {
+  pages[`home ${locale}`] = await firstLoad([entry, one('_-_locale_-'), one(`${locale}-`)])
+  pages[`seo ${locale}`] = await firstLoad([entry, one('seo-'), one(`${locale}-`), one(`seo.${locale}-`)])
+}
+for (const [name, { bytes, chunks }] of Object.entries(pages)) console.log(`first load (${name}): ${bytes} bytes gz = ${chunks.join(' + ')}`)
 console.log(`lazy contact: ${sizes.get(contact)} bytes gz (${contact})`)
-for (const { bytes } of firstLoads) if (bytes > 130_000) throw new Error(`First-load JS gate failed: ${bytes} > 130000 bytes gz`)
+for (const { bytes } of Object.values(pages)) if (bytes > 130_000) throw new Error(`First-load JS gate failed: ${bytes} > 130000 bytes gz`)
 if (sizes.get(contact) > 45_000) throw new Error(`Contact chunk gate failed: ${sizes.get(contact)} > 45000 bytes gz`)
 
 for (const [file, cap] of [['geist-latin-wght-normal.woff2', 45 * 1024], ['geist-mono-latin-wght-normal.woff2', 30 * 1024]]) {

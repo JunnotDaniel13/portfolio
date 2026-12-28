@@ -1,6 +1,7 @@
+import { Link } from '@tanstack/react-router'
 import { imageSrcSet, imageUrl } from '~/lib/images'
 import { education, experiences, personal, projects, skillGroups } from '~/data/portfolio'
-import { useCopy, type MessageKey } from '~/i18n/config'
+import { useCopy, type Locale, type MessageKey } from '~/i18n/config'
 import { NoBreakHyphen } from './NoBreakHyphen'
 import { SectionHeader } from './SectionHeader'
 
@@ -70,14 +71,14 @@ export function ExperienceSection() {
   )
 }
 
-export function AboutSection() {
+export function AboutSection({ locale }: { locale: Locale }) {
   const t = useCopy()
   return (
     <section id="about" aria-labelledby="h-about">
       <SectionHeader id="about" number="03" titleKey="sections.about" metaKey="sections.aboutMeta" />
       <div className="about">
         <picture><source type="image/webp" srcSet={imageUrl('profile.webp')} /><img src={imageUrl('profile.png')} width="220" height="220" alt={t('about.imageAlt')} loading="lazy" decoding="async" /></picture>
-        <div><p>{t('about.first')}</p><p>{t('about.second')}</p></div>
+        <div><p>{t('about.first')}</p><p>{t('about.second')}</p><p>{t('about.seo')} <Link to="/{-$locale}/seo" params={{ locale: locale === 'fr' ? 'fr' : undefined }}>{t('about.seoLink')}</Link></p></div>
       </div>
     </section>
   )

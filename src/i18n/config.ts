@@ -1,5 +1,6 @@
 import { createContext, createElement, useContext, type ReactNode } from 'react'
 import type { Messages } from '~/locales/en'
+import type { SeoCopy } from '~/locales/seo.en'
 
 export const locales = ['en', 'fr'] as const
 export type Locale = (typeof locales)[number]
@@ -10,6 +11,10 @@ export function isLocale(value: string | undefined): value is Locale {
 
 export function localePath(locale: Locale) {
   return locale === 'fr' ? '/fr' : '/'
+}
+
+export function seoPath(locale: Locale) {
+  return locale === 'fr' ? '/fr/seo' : '/seo'
 }
 
 // Career start: May 2023. Completed years of experience, recomputed on every load so it ticks up each May.
@@ -24,6 +29,11 @@ export async function loadMessages(locale: Locale): Promise<Messages> {
   const { messages } = locale === 'fr' ? await import('~/locales/fr') : await import('~/locales/en')
   const years = String(yearsOfExperience())
   return { ...messages, about: { ...messages.about, first: messages.about.first.replace('{years}', years) } }
+}
+
+export async function loadSeoCopy(locale: Locale): Promise<SeoCopy> {
+  const { seo } = locale === 'fr' ? await import('~/locales/seo.fr') : await import('~/locales/seo.en')
+  return seo
 }
 
 type LeafKeys<T, Prefix extends string = ''> = {
