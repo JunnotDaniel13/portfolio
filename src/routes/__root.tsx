@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import type { ReactNode } from 'react'
-import { HeadContent, Outlet, Scripts, createRootRoute, useParams } from '@tanstack/react-router'
+import { HeadContent, Outlet, Scripts, createRootRoute, useLocation } from '@tanstack/react-router'
 import appCss from '~/styles/app.css?url'
 import geistSans from '~/assets/geist-latin-wght-normal.woff2?url'
 import { themeScript } from '~/theme'
@@ -25,10 +25,15 @@ export const Route = createRootRoute({
   notFoundComponent: NotFound,
 })
 
+// Read from the path: an unknown URL matches no locale route, so route params are empty on the 404.
+function useFrench() {
+  return useLocation({ select: (location) => /^\/fr(\/|$)/.test(location.pathname) })
+}
+
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
-  const { locale } = useParams({ strict: false })
+  const fr = useFrench()
   return (
-    <html lang={locale === 'fr' ? 'fr' : 'en'} suppressHydrationWarning>
+    <html lang={fr ? 'fr' : 'en'} suppressHydrationWarning>
       <head><HeadContent /></head>
       <body>{children}<Scripts /></body>
     </html>
@@ -36,8 +41,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 }
 
 function NotFound() {
-  const { locale } = useParams({ strict: false })
-  const fr = locale === 'fr'
+  const fr = useFrench()
   return (
     <main className="main error-page">
       <p className="mono">404</p>

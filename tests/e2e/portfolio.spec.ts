@@ -199,3 +199,12 @@ test('404 page is centred, not squeezed into the side rail column', async ({ pag
     expect(box.height).toBeLessThan(80) // the heading stays on one line
   }
 })
+
+test('unknown French addresses get the French 404', async ({ page }) => {
+  await page.goto('/fr/nope')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+  await expect(page.locator('h1')).toHaveText('Page introuvable')
+  await expect(page.getByRole('link', { name: 'Retour à l’accueil' })).toHaveAttribute('href', '/fr')
+  await page.goto('/french-nope')
+  await expect(page.locator('h1')).toHaveText('Page not found')
+})
