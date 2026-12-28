@@ -20,6 +20,13 @@ for (const { path, lang, other, home } of pages) {
     }
     const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '')
     expect(data['@graph'].map((node: { '@type': string }) => node['@type'])).toEqual(['Service', 'BreadcrumbList'])
+    const [service, breadcrumb] = data['@graph']
+    const canonical = await page.locator('link[rel=canonical]').getAttribute('href')
+    expect(service).toMatchObject({ url: canonical, provider: { '@type': 'Person', name: 'Jerenason Junnot Daniel' } })
+    expect(service.serviceType).toHaveLength(4)
+    expect(breadcrumb.itemListElement.map((item: { position: number }) => item.position)).toEqual([1, 2])
+    expect(breadcrumb.itemListElement[1].item).toBe(canonical)
+    for (const item of breadcrumb.itemListElement) { expect(item.name).toBeTruthy(); expect(item.item).toMatch(/^https:\/\//) }
   })
 
   test(`${path} links to the other language and back to the portfolio`, async ({ page }) => {
@@ -32,6 +39,30 @@ for (const { path, lang, other, home } of pages) {
     await expect(page).toHaveURL(new RegExp(`:3000${home}$`))
     await page.locator('#about a').click()
     await expect(page).toHaveURL(new RegExp(`${path}$`))
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+  })
+
+  test(`${path} shows its main call to action without scrolling on small phones`, async ({ page }) => {
+    for (const width of [320, 360]) {
+      await page.setViewportSize({ width, height: 640 })
+      await page.goto(path)
+      const cta = await page.locator('.hero .btn.primary').boundingBox()
+      expect(cta && cta.y + cta.height, `${width}px`).toBeLessThanOrEqual(640)
+    }
+  })
+
+  test(`${path} form works without JavaScript and confirms on the home page`, async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false })
+    const page = await context.newPage()
+    await page.goto(`http://127.0.0.1:3000${path}`)
+    await page.locator('#contact-name').fill('Alex Martin')
+    await page.locator('#contact-email').fill('alex@example.com')
+    await page.locator('#contact-message').fill('This is a complete test message.')
+    await page.locator('#contact-website').evaluate((input: HTMLInputElement) => { input.value = 'spam' })
+    await page.locator('form[data-contact-form] button[type=submit]').click()
+    await expect(page).toHaveURL(new RegExp(`:3000${home}\\?sent=1#contact-status$`))
+    await expect(page.locator('#contact-status')).toContainText(lang === 'en' ? 'Thank you' : 'Merci')
+    await context.close()
   })
 
   for (const color of ['light', 'dark'] as const) {
