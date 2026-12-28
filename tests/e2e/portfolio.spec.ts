@@ -189,3 +189,13 @@ test('Pulse is the first project, with a real live-demo link and no empty links'
     expect(empty).toBe(0)
   }
 })
+
+test('404 page is centred, not squeezed into the side rail column', async ({ page }) => {
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 720 })
+    await page.goto('/nope')
+    const box = (await page.locator('.error-page h1').boundingBox())!
+    expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThan(2)
+    expect(box.height).toBeLessThan(80) // the heading stays on one line
+  }
+})
