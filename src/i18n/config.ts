@@ -57,4 +57,4 @@ export function useCopy() {
   return (key: MessageKey) => lookupMessage(messages, key)
 }
 
-export const siteOrigin = import.meta.env.VITE_SITE_URL || 'https://junnot-daniel.vercel.app'
+export const siteOrigin = import.meta.env.VITE_SITE_URL || 'https://junnotdaniel.vercel.app'

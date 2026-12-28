@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://junnot-daniel.vercel.app/sitemap.xml
+Sitemap: https://junnotdaniel.vercel.app/sitemap.xml
