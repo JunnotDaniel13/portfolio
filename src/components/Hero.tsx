@@ -45,7 +45,7 @@ export function Hero({ locale }: { locale: Locale }) {
       <h1><NoBreakHyphen>{t('hero.title')}</NoBreakHyphen></h1>
       <div className="actions">
         <a className="btn primary" href="#contact" onClick={focusContact}>{t('hero.write')}</a>
-        <button className={`btn js-only${copied ? ' copied' : ''}`} type="button" onClick={copyEmail}>{copied ? <><span aria-hidden="true"></span>{t('hero.copied')}</> : t('hero.copy')}</button>
+        <button className={`btn js-only${copied ? ' copied' : ''}`} type="button" onClick={copyEmail}>{copied && <span aria-hidden="true"></span>}<span>{copied ? t('hero.copied') : t('hero.copy')}</span></button>
         <a className="btn" href={personal.resume[locale]} target="_blank" rel="noreferrer" hrefLang={locale}>{t('hero.resume')}<span className="sr-only"> {t('hero.newTab')}</span></a>
       </div>
       <a className="email" id="hero-email" href={`mailto:${personal.email}`}>{personal.email}</a>
