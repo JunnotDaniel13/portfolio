@@ -1,6 +1,7 @@
 import { createFileRoute, notFound, redirect } from '@tanstack/react-router'
 import { SeoPage } from '~/components/SeoPage'
 import { isLocale, loadMessages, loadSeoCopy, localePath, seoPath, siteOrigin } from '~/i18n/config'
+import { socialImageMeta } from '~/lib/social-meta'
 
 export const Route = createFileRoute('/{-$locale}/seo')({
   beforeLoad: ({ params }) => {
@@ -29,7 +30,7 @@ export const Route = createFileRoute('/{-$locale}/seo')({
         { property: 'og:type', content: 'website' },
         { property: 'og:url', content: canonical },
         { property: 'og:locale', content: locale === 'fr' ? 'fr_FR' : 'en_US' },
-        { name: 'twitter:card', content: 'summary' },
+        ...socialImageMeta('seo', locale, copy.title),
       ],
       links: [
         { rel: 'canonical', href: canonical },

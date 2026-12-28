@@ -109,9 +109,9 @@ export const seo: SeoCopy = {
         blocks: [
           { title: 'Starting point', items: ['Fast, accessible pages in English and French, with scores of 100 for performance, accessibility and SEO.', 'A search for the site’s address showed no pages from it.'] },
           { title: 'Identified, in priority order', items: ['Canonical, language and sharing addresses named an address that no longer existed.', 'The sitemap and robots.txt named the same dead address.', 'No social sharing image, and one French title slightly too long.'] },
-          { title: 'Implemented', items: ['The correct address in all six files that named the old one.', 'The same correction in the hosting settings, then a new build.', 'A test that fails if any of them names another address.'] },
+          { title: 'Implemented', items: ['The correct address in all six files that named the old one.', 'The same correction in the hosting settings, then a new build.', 'A test that fails if any of them names another address.', 'A social sharing image for each page and language.'] },
           { title: 'Validated', items: ['Unit, browser and accessibility tests pass.', 'The first deployment fixed the sitemap and robots.txt, but not the page tags: an old hosting setting overrode the code. The live check caught it.', 'After the setting was corrected, both language versions, the sitemap and robots.txt name the correct address.', 'A second audit of the same 4 URLs no longer reports the canonical notices.'] },
-          { title: 'Not shown, and still open', items: ['The effect on Google’s index is not known yet.', 'The sharing image and the French title are still to do.'] },
+          { title: 'Not shown, and still open', items: ['The effect on Google’s index is not known yet.', 'The French title is still slightly too long.'] },
         ],
       },
       {

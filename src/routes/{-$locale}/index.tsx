@@ -1,6 +1,7 @@
 import { createFileRoute, notFound, redirect } from '@tanstack/react-router'
 import { PortfolioPage } from '~/components/PortfolioPage'
 import { isLocale, loadMessages, localePath, siteOrigin } from '~/i18n/config'
+import { socialImageMeta } from '~/lib/social-meta'
 import { readContactFlash } from '~/server/contact.functions'
 
 export const Route = createFileRoute('/{-$locale}/')({
@@ -36,7 +37,7 @@ export const Route = createFileRoute('/{-$locale}/')({
         { property: 'og:type', content: 'website' },
         { property: 'og:url', content: canonical },
         { property: 'og:locale', content: locale === 'fr' ? 'fr_FR' : 'en_US' },
-        { name: 'twitter:card', content: 'summary' },
+        ...socialImageMeta('home', locale, loaderData.messages.seo.title),
       ],
       links: [
         { rel: 'canonical', href: canonical },

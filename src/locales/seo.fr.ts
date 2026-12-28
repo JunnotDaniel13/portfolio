@@ -85,9 +85,9 @@ export const seo: SeoCopy = {
         blocks: [
           { title: 'Point de départ', items: ['Des pages rapides et accessibles en anglais et en français, avec 100 en performance, accessibilité et SEO.', 'Une recherche sur l’adresse du site n’affichait aucune de ses pages.'] },
           { title: 'Identifié, par ordre de priorité', items: ['Les URL canoniques, les liens de langue et l’adresse de partage indiquaient une adresse qui n’existait plus.', 'Le sitemap et robots.txt indiquaient la même adresse morte.', 'Aucune image de partage, et un titre français légèrement trop long.'] },
-          { title: 'Réalisé', items: ['La bonne adresse dans les six fichiers qui indiquaient l’ancienne.', 'La même correction dans les réglages de l’hébergeur, puis une nouvelle mise en ligne.', 'Un test qui échoue si l’un d’eux indique une autre adresse.'] },
+          { title: 'Réalisé', items: ['La bonne adresse dans les six fichiers qui indiquaient l’ancienne.', 'La même correction dans les réglages de l’hébergeur, puis une nouvelle mise en ligne.', 'Un test qui échoue si l’un d’eux indique une autre adresse.', 'Une image de partage pour chaque page et chaque langue.'] },
           { title: 'Validé', items: ['Les tests unitaires, navigateur et d’accessibilité réussissent.', 'La première mise en ligne a corrigé le sitemap et robots.txt, mais pas les balises des pages : un ancien réglage de l’hébergeur prenait le pas sur le code. La vérification en ligne l’a montré.', 'Une fois le réglage corrigé, les deux langues, le sitemap et robots.txt indiquent la bonne adresse.', 'Un second audit des mêmes 4 URL ne signale plus les remarques sur les URL canoniques.'] },
-          { title: 'Non démontré et encore ouvert', items: ['L’effet sur l’index de Google n’est pas encore connu.', 'L’image de partage et le titre français restent à faire.'] },
+          { title: 'Non démontré et encore ouvert', items: ['L’effet sur l’index de Google n’est pas encore connu.', 'Le titre français est encore légèrement trop long.'] },
         ],
       },
       {

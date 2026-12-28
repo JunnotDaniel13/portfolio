@@ -13,6 +13,7 @@
     "test:e2e": "playwright test",
     "lint": "tsc --noEmit",
     "check:size": "node scripts/check-size.mjs",
+    "build:og": "node scripts/build-og.mjs",
     "build:resume": "node scripts/build-resume.mjs"
   },
   "dependencies": {
