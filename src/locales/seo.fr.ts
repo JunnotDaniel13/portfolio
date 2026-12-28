@@ -53,7 +53,7 @@ export const seo: SeoCopy = {
         href: 'https://sheetcompass.com/',
         overview: 'Un site de tutoriels sur les tableurs, que j’ai créé avec React, Vite et TanStack Router. Ses pages sont générées en HTML complet et servies par Cloudflare.',
         table: {
-          caption: 'SheetCompass, audits OpenSEO des 28 et 29 novembre 2026',
+          caption: 'SheetCompass, audits du site des 28 et 29 novembre 2026',
           rows: [
             { label: 'Problèmes sur les 13 mêmes pages', before: '14', after: '0' },
             { label: 'Mots sur la page du modèle', before: '115', after: '317' },
@@ -108,7 +108,7 @@ export const seo: SeoCopy = {
     heading: 'Outils',
     meta: 'Ce que j’utilise, et pourquoi',
     groups: [
-      { title: 'Trouver', items: ['OpenSEO', 'Google Search Console', 'Lighthouse'] },
+      { title: 'Trouver', items: ['Robot d’audit de site', 'Google Search Console', 'Lighthouse'] },
       { title: 'Corriger', items: ['React', 'Next.js', 'TanStack Start', 'TypeScript', 'Claude Code'] },
       { title: 'Vérifier', items: ['Playwright', 'axe', 'Vitest'] },
     ],

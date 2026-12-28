@@ -77,7 +77,7 @@ export const seo: SeoCopy = {
         href: 'https://sheetcompass.com/',
         overview: 'A spreadsheet tutorial site I built with React, Vite and TanStack Router. Its pages are generated as complete HTML and served by Cloudflare.',
         table: {
-          caption: 'SheetCompass, OpenSEO audits of 28 and 29 November 2026',
+          caption: 'SheetCompass, site audits of 28 and 29 November 2026',
           rows: [
             { label: 'Issues on the same 13 pages', before: '14', after: '0' },
             { label: 'Words on the template page', before: '115', after: '317' },
@@ -132,7 +132,7 @@ export const seo: SeoCopy = {
     heading: 'Tools',
     meta: 'What I use, and for what',
     groups: [
-      { title: 'Find', items: ['OpenSEO', 'Google Search Console', 'Lighthouse'] },
+      { title: 'Find', items: ['Site audit crawler', 'Google Search Console', 'Lighthouse'] },
       { title: 'Fix', items: ['React', 'Next.js', 'TanStack Start', 'TypeScript', 'Claude Code'] },
       { title: 'Check', items: ['Playwright', 'axe', 'Vitest'] },
     ],
