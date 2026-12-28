@@ -74,19 +74,20 @@ export const seo: SeoCopy = {
         kind: 'Mon propre site, ma propre erreur',
         overview: 'Ce site indiquait aux moteurs de recherche une autre adresse officielle, qui renvoyait une erreur 404. L’outil d’audit y voyait une simple remarque, et Lighthouse donnait toujours 100 en SEO.',
         table: {
-          caption: 'Ce portfolio, vérifié le 28 décembre 2026. La colonne « Après » concerne la version testée, pas le site en ligne.',
+          caption: 'Ce portfolio, vérifié le 28 décembre 2026. La colonne « Après » correspond au site en ligne après la correction, vérifié le même jour.',
           rows: [
             { label: 'URL canoniques et liens de langue', before: 'Adresse morte', after: 'Bonne adresse' },
             { label: 'Sitemap et robots.txt', before: 'Adresse morte', after: 'Bonne adresse' },
             { label: 'Test contre une nouvelle erreur', before: 'Aucun', after: 'Ajouté' },
+            { label: 'Remarques de l’audit', before: '3', after: '1' },
           ],
         },
         blocks: [
           { title: 'Point de départ', items: ['Des pages rapides et accessibles en anglais et en français, avec 100 en performance, accessibilité et SEO.', 'Une recherche sur l’adresse du site n’affichait aucune de ses pages.'] },
           { title: 'Identifié, par ordre de priorité', items: ['Les URL canoniques, les liens de langue et l’adresse de partage indiquaient une adresse qui n’existait plus.', 'Le sitemap et robots.txt indiquaient la même adresse morte.', 'Aucune image de partage, et un titre français légèrement trop long.'] },
-          { title: 'Réalisé', items: ['La bonne adresse dans les six fichiers qui indiquaient l’ancienne.', 'Un test qui échoue si l’un d’eux indique une autre adresse.'] },
-          { title: 'Validé', items: ['Les tests unitaires, navigateur et d’accessibilité réussissent.', 'Une version de production, lancée localement, affiche la bonne adresse dans les deux langues.'] },
-          { title: 'Non démontré et encore ouvert', items: ['La vérification en ligne et le second audit viendront après le déploiement. D’ici là, je ne dis pas que c’est corrigé.', 'L’effet sur l’index de Google n’est pas encore connu.', 'L’image de partage et le titre français restent à faire.'] },
+          { title: 'Réalisé', items: ['La bonne adresse dans les six fichiers qui indiquaient l’ancienne.', 'La même correction dans les réglages de l’hébergeur, puis une nouvelle mise en ligne.', 'Un test qui échoue si l’un d’eux indique une autre adresse.'] },
+          { title: 'Validé', items: ['Les tests unitaires, navigateur et d’accessibilité réussissent.', 'La première mise en ligne a corrigé le sitemap et robots.txt, mais pas les balises des pages : un ancien réglage de l’hébergeur prenait le pas sur le code. La vérification en ligne l’a montré.', 'Une fois le réglage corrigé, les deux langues, le sitemap et robots.txt indiquent la bonne adresse.', 'Un second audit des mêmes 4 URL ne signale plus les remarques sur les URL canoniques.'] },
+          { title: 'Non démontré et encore ouvert', items: ['L’effet sur l’index de Google n’est pas encore connu.', 'L’image de partage et le titre français restent à faire.'] },
         ],
       },
       {
