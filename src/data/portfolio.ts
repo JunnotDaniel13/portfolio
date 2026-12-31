@@ -34,9 +34,6 @@ export const layers = [
   { id: 'delivery', tools: ['Docker', 'Nginx', 'Git'], bullets: [5] },
 ] as const
 
-// Screens captured from the public Pulse demo (sample data). Sources: assets-src/projects/pulse-tour/.
-export const pulseScreens = ['overview', 'users', 'team', 'billing', 'command', 'dark'] as const
-
 export const projects = [
   {
     id: 'pulse',

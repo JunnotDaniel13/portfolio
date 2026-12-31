@@ -6,8 +6,8 @@ import sharp from 'sharp'
 const root = process.cwd()
 const output = path.join(root, 'public', 'images')
 await mkdir(output, { recursive: true })
-// Screens of the Pulse demo, shown in the project tour. WebP only.
-const screens = ['overview', 'users', 'team', 'billing', 'command', 'dark']
+// Screen of the Pulse demo, shown on its project card. WebP only.
+const screens = ['overview']
 
 const encoders = {
   webp: (image, quality) => image.clone().webp({ quality }).toBuffer(),

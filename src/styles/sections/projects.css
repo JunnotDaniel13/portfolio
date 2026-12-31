@@ -6,123 +6,6 @@
   margin-bottom: 1.25rem
 }
 
-.proj-head {
-  display: grid;
-  gap: .75rem 2rem;
-  margin-bottom: 1.75rem
-}
-
-.proj-head h3 {
-  font-size: 1.75rem;
-  color: var(--sun)
-}
-
-.proj-head p {
-  margin: 0;
-  max-width: 56ch;
-  color: var(--muted)
-}
-
-.proj-head .btn {
-  justify-self: start
-}
-
-.tour {
-  border: 0;
-  margin: 0;
-  padding: 0;
-  min-width: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem
-}
-
-.tab {
-  position: relative;
-  display: inline-flex
-}
-
-.tab input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  margin: 0;
-  cursor: pointer
-}
-
-.tab label {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 1rem;
-  border: 1.5px solid var(--rule);
-  border-radius: 999px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: .9rem;
-  color: var(--muted);
-  margin: 0
-}
-
-.tab label:hover {
-  border-color: var(--text);
-  color: var(--text)
-}
-
-.tab input:checked+label {
-  background: var(--sun);
-  border-color: var(--sun);
-  color: #0f1736
-}
-
-.tab input:focus-visible+label {
-  outline: 3px solid var(--text);
-  outline-offset: 3px
-}
-
-.stage {
-  width: 100%;
-  margin-top: .8rem;
-  padding: clamp(.35rem, 1vw, .75rem);
-  background: #232d66;
-  border-radius: var(--radius)
-}
-
-.shot {
-  display: none;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16/10;
-  border-radius: .5rem;
-  background: #fff
-}
-
-.tour:has(#screen-overview:checked) .shot-overview,
-.tour:has(#screen-users:checked) .shot-users,
-.tour:has(#screen-team:checked) .shot-team,
-.tour:has(#screen-billing:checked) .shot-billing,
-.tour:has(#screen-command:checked) .shot-command,
-.tour:has(#screen-dark:checked) .shot-dark {
-  display: block
-}
-
-.tour-note {
-  font-size: .875rem;
-  color: var(--subtle);
-  margin: .75rem 0 0
-}
-
-.proj-foot {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--rule)
-}
-
-.proj-foot .role {
-  font-weight: 600
-}
-
 .chips,
 .inline-list {
   list-style: none;
@@ -179,30 +62,6 @@ details>p {
   max-width: 72ch;
   color: var(--muted);
   margin: .5rem 0 0
-}
-
-/* Without :has() the switcher can't work, so show the overview and drop the tabs. */
-@supports not selector(:has(*)) {
-  .tab {
-    display: none
-  }
-
-  .shot-overview {
-    display: block
-  }
-}
-
-.proj-about {
-  display: grid;
-  gap: 1rem 2.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  margin-top: 1.5rem
-}
-
-.proj-about p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 1rem
 }
 
 .company {
@@ -289,74 +148,42 @@ details>p {
   }
 }
 
-@media (min-width:860px) {
-  .proj-head {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center
-  }
-}
-
 @media (prefers-reduced-motion:no-preference) {
   summary::after {
     transition: transform .2s
   }
-
-  .shot {
-    animation: screen-in .35s ease
-  }
-
-  /* Progressive: the screen grows into place as it scrolls into view. */
-  @supports (animation-timeline:view()) {
-    .stage {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%
-    }
-  }
 }
 
-@keyframes screen-in {
-  from {
-    transform: scale(.985)
-  }
-}
-
-@keyframes rise {
-  from {
-    transform: scale(.93)
-  }
-}
-
-.compass {
+.proj {
   display: grid;
   gap: 1.5rem 2.5rem;
   align-items: center;
-  margin-top: 5rem;
+  margin-top: 1rem;
   padding: 1.5rem;
   border: 1px solid var(--rule);
   border-radius: 1rem;
   background: var(--surface)
 }
 
-.compass img {
+.proj img {
   width: 100%;
   height: auto;
   border-radius: .5rem
 }
 
-.compass h3 {
+.proj h3 {
   font-size: 1.75rem;
   color: var(--sun);
   margin: 1rem 0 .5rem
 }
 
-.compass p {
+.proj p {
   color: var(--muted);
   margin: 0 0 1.25rem;
   max-width: 56ch
 }
 
-.compass p.role {
+.proj p.role {
   display: inline-block;
   margin: 0;
   padding: .2rem .75rem;
@@ -368,7 +195,7 @@ details>p {
 }
 
 @media (min-width:860px) {
-  .compass {
+  .proj {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr)
   }
 }

@@ -1,31 +1,26 @@
 import { Link } from '@tanstack/react-router'
+import type { ReactNode } from 'react'
 import type { WorkCopy } from '~/locales/work.en'
 import { imageUrl } from '~/lib/images'
-import { education, experiences, layers, projects, pulseScreens, skillGroups } from '~/data/portfolio'
+import { education, experiences, layers, projects, skillGroups } from '~/data/portfolio'
 import { letterFacts } from '~/data/letter-excerpt'
 import { useCopy, type Locale, type MessageKey } from '~/i18n/config'
 import { NoBreakHyphen } from './NoBreakHyphen'
 import { SectionHeader } from './SectionHeader'
 
-// Screen switcher built on native radio buttons: it works before hydration and without JavaScript, and arrow
-// keys move between screens. Hidden screens are lazy images, so they cost nothing until they are chosen.
-function PulseTour() {
-  const t = useCopy()
+type Project = { id: string; image: string; alt: string; label: string; name: string; text: string; href: string; link: ReactNode }
+
+function ProjectCard({ id, image, alt, label, name, text, href, link }: Project) {
   return (
-    <fieldset className="tour">
-      <legend className="sr-only">{t('tour.label')}</legend>
-      {pulseScreens.map((screen, index) => (
-        <span className="tab" key={screen}>
-          <input type="radio" name="pulse-screen" id={`screen-${screen}`} defaultChecked={index === 0} />
-          <label htmlFor={`screen-${screen}`}>{t(`tour.${screen}`)}</label>
-        </span>
-      ))}
-      <div className="stage">
-        {pulseScreens.map((screen) => (
-          <img key={screen} className={`shot shot-${screen}`} src={imageUrl(`pulse-${screen}-1440.webp`)} srcSet={`${imageUrl(`pulse-${screen}-720.webp`)} 720w, ${imageUrl(`pulse-${screen}-1440.webp`)} 1440w`} sizes="(min-width:1240px) 1160px, 94vw" width="1440" height="900" alt={screen === 'overview' ? t('projects.pulse.alt') : t(`tour.${screen}Alt`)} loading="lazy" decoding="async" />
-        ))}
+    <article className="proj" id={`project-${id}`}>
+      <img src={imageUrl(`${image}-1440.webp`)} srcSet={`${imageUrl(`${image}-720.webp`)} 720w, ${imageUrl(`${image}-1440.webp`)} 1440w`} sizes="(min-width:860px) 640px, 94vw" width="1440" height="900" alt={alt} loading="lazy" decoding="async" />
+      <div>
+        <p className="role">{label}</p>
+        <h3>{name}</h3>
+        <p><NoBreakHyphen>{text}</NoBreakHyphen></p>
+        <a className="btn sun" href={href} target="_blank" rel="noreferrer">{link}</a>
       </div>
-    </fieldset>
+    </article>
   )
 }
 
@@ -51,39 +46,13 @@ export function WorkSection({ locale, work }: { locale: Locale; work: WorkCopy }
         </div>
         {projects.map((project) => {
           const name = t(`projects.${project.id}.name`)
-          // Same sentences as the catalog, grouped into three columns: features, teams and security, the rest.
-          const [first, second, ...rest] = t(`projects.${project.id}.description`).split(/(?<=\.) (?=\p{Lu})/u)
-          const demo = 'demo' in project ? project.demo : undefined // links render only when a real URL exists
           return (
-            <article className="proj" key={project.id}>
-              <div className="proj-head">
-                <h3>{name}</h3>
-                <p><NoBreakHyphen>{t(`projects.${project.id}.summary`)}</NoBreakHyphen></p>
-                {demo && <a className="btn sun" href={demo} target="_blank" rel="noreferrer">{t('projects.demo')}<span className="sr-only"> — {name} {t('hero.newTab')}</span></a>}
-              </div>
-              <PulseTour />
-              <p className="tour-note">{t('tour.note')}</p>
-              <div className="proj-about">
-                <p><NoBreakHyphen>{first}</NoBreakHyphen></p>
-                <p><NoBreakHyphen>{second}</NoBreakHyphen></p>
-                <p><NoBreakHyphen>{rest.join(' ')}</NoBreakHyphen></p>
-              </div>
-              <div className="proj-foot">
-                <p className="role">{t(`projects.${project.id}.role`)}</p>
-                <ul className="chips" aria-label="Technologies">{project.tools.map((tool) => <li key={tool}><NoBreakHyphen>{tool}</NoBreakHyphen></li>)}</ul>
-              </div>
-            </article>
+            <ProjectCard key={project.id} id={project.id} image="pulse-overview" alt={t(`projects.${project.id}.alt`)} label={t(`projects.${project.id}.role`)} name={name}
+              text={`${t(`projects.${project.id}.summary`)} ${t(`projects.${project.id}.built`)}`} href={project.demo}
+              link={<>{t('projects.demo')}<span className="sr-only"> — {name} {t('hero.newTab')}</span></>} />
           )
         })}
-        <article className="compass">
-          <img src={imageUrl('sheetcompass-home-1440.webp')} srcSet={`${imageUrl('sheetcompass-home-720.webp')} 720w, ${imageUrl('sheetcompass-home-1440.webp')} 1440w`} sizes="(min-width:860px) 640px, 94vw" width="1440" height="900" alt={work.compass.alt} loading="lazy" decoding="async" />
-          <div>
-            <p className="role">{work.compass.kind}</p>
-            <h3>SheetCompass</h3>
-            <p>{work.compass.text}</p>
-            <a className="btn" href="https://sheetcompass.com/" target="_blank" rel="noreferrer">{work.compass.link}</a>
-          </div>
-        </article>
+        <ProjectCard id="sheetcompass" image="sheetcompass-home" alt={work.compass.alt} label={work.compass.kind} name="SheetCompass" text={work.compass.text} href="https://sheetcompass.com/" link={work.compass.link} />
       </div>
     </section>
   )

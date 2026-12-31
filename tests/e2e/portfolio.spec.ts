@@ -91,7 +91,7 @@ test('open menu, project text and error states are accessible', async ({ page })
 
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/')
-  await expect(page.locator('.proj-about')).toBeVisible()
+  await expect(page.locator('#project-pulse')).toBeVisible()
   await page.goto('/?error=1#contact-status')
   await expect(page.locator('#contact-status')).toContainText('Your message wasn’t confirmed')
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([])

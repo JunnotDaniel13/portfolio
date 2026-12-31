@@ -20,7 +20,7 @@ describe('localized portfolio data', () => {
         const copy = catalog.projects[project.id]
         expect(copy.summary.length).toBeGreaterThan(40)
         expect(copy.alt.length).toBeGreaterThan(20)
-        expect(copy.description.length).toBeGreaterThan(copy.summary.length + 40)
+        expect(copy.built.length).toBeGreaterThan(40)
       }
     }
   })

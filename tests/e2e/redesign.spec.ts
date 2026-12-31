@@ -42,19 +42,17 @@ test('/en/recommendation redirects', async ({ request }) => {
   expect(redirect.headers().location).toBe('/recommendation')
 })
 
-test('the Pulse screens switch by click and arrow keys, with and without JavaScript', async ({ browser }) => {
-  for (const javaScriptEnabled of [true, false]) {
-    const context = await browser.newContext({ javaScriptEnabled })
-    const page = await context.newPage()
-    await page.goto(new URL('/', test.info().project.use.baseURL).href)
-    await expect(page.locator('.shot-overview')).toBeVisible()
-    await page.locator('label[for=screen-users]').click()
-    await expect(page.locator('.shot-users')).toBeVisible()
-    await expect(page.locator('.shot-overview')).toBeHidden()
-    await page.locator('#screen-users').focus()
-    await page.keyboard.press('ArrowRight')
-    await expect(page.locator('.shot-team')).toBeVisible()
-    await context.close()
+test('Pulse and SheetCompass share one card layout, each with a loaded screenshot and a live link', async ({ page }) => {
+  for (const path of ['/', '/fr']) {
+    await page.goto(path)
+    const cards = page.locator('#work .proj')
+    await expect(cards).toHaveCount(2)
+    for (const card of await cards.all()) {
+      await expect(card.locator('a.btn')).toHaveAttribute('href', /^https:/)
+      await card.scrollIntoViewIfNeeded()
+      await expect.poll(() => card.locator('img').evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0)
+    }
+    await expect(page.locator('#project-sheetcompass a')).toHaveAttribute('href', 'https://sheetcompass.com/')
   }
 })
 
@@ -102,15 +100,6 @@ test('the five work areas from the letter are listed in both languages, with wor
   }
 })
 
-test('SheetCompass is shown with its screenshot and live link in both languages', async ({ page }) => {
-  for (const path of ['/', '/fr']) {
-    await page.goto(path)
-    await expect(page.locator('.compass a')).toHaveAttribute('href', 'https://sheetcompass.com/')
-    await page.locator('.compass img').scrollIntoViewIfNeeded()
-    await expect.poll(() => page.locator('.compass img').evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0)
-  }
-})
-
 test('the sidebar highlight returns to the first section at the top of the page', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true')
@@ -129,6 +118,6 @@ test('menu, project text and pages stay accessible (no form submission)', async 
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true')
-  await expect(page.locator('.proj-about p')).toHaveCount(3)
+  await expect(page.locator('#work .proj')).toHaveCount(2)
   expect((await new AxeBuilder({ page }).withTags(tags).analyze()).violations).toEqual([])
 })
