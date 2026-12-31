@@ -1,6 +1,6 @@
 import { createFileRoute, notFound, redirect } from '@tanstack/react-router'
 import { PortfolioPage } from '~/components/PortfolioPage'
-import { isLocale, loadMessages, localePath, siteOrigin } from '~/i18n/config'
+import { isLocale, loadMessages, loadWorkCopy, localePath, siteOrigin } from '~/i18n/config'
 import { socialImageMeta } from '~/lib/social-meta'
 import { readContactFlash } from '~/server/contact.functions'
 
@@ -17,11 +17,12 @@ export const Route = createFileRoute('/{-$locale}/')({
     ...(search.error === '1' ? { error: true as const } : {}),
   }),
   loader: async ({ context }) => {
-    const [messages, flash] = await Promise.all([
+    const [messages, work, flash] = await Promise.all([
       loadMessages(context.locale),
+      loadWorkCopy(context.locale),
       readContactFlash(),
     ])
-    return { messages, flash }
+    return { messages, work, flash }
   },
   head: ({ loaderData, match }) => {
     if (!loaderData) throw new Error('Localized messages were not loaded')
@@ -69,9 +70,9 @@ export const Route = createFileRoute('/{-$locale}/')({
 })
 
 function Home() {
-  const { messages, flash } = Route.useLoaderData()
+  const { messages, work, flash } = Route.useLoaderData()
   const { locale } = Route.useRouteContext()
   const search = Route.useSearch()
   const status = search.sent ? 'sent' : search.error ? 'error' : null
-  return <PortfolioPage locale={locale} messages={messages} flash={flash} status={status} />
+  return <PortfolioPage locale={locale} messages={messages} work={work} flash={flash} status={status} />
 }

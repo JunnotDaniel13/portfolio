@@ -39,7 +39,7 @@ export const messages: Messages = {
     lede: 'TypeScript, React, Next.js, Node.js et FastAPI, avec PostgreSQL, MySQL et MongoDB, livrés avec Docker. Autonome, avec la volonté de rendre le web plus accessible. À l’écoute d’opportunités professionnelles en phase avec ce profil.',
   },
   sections: {
-    work: 'Projet choisi',
+    work: 'Projets choisis',
     recommendation: 'Recommandation',
     experience: 'Expérience',
     about: 'À propos',

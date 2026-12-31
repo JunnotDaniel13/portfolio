@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import type { WorkCopy } from '~/locales/work.en'
 import { imageUrl } from '~/lib/images'
 import { education, experiences, layers, projects, pulseScreens, skillGroups } from '~/data/portfolio'
 import { letterFacts } from '~/data/letter-excerpt'
@@ -28,7 +29,7 @@ function PulseTour() {
   )
 }
 
-export function WorkSection() {
+export function WorkSection({ locale, work }: { locale: Locale; work: WorkCopy }) {
   const t = useCopy()
   return (
     <section id="work" className="band night" aria-labelledby="h-work">
@@ -60,6 +61,21 @@ export function WorkSection() {
             </article>
           )
         })}
+        <div className="company">
+          <h3>{work.heading}</h3>
+          <p className="company-source">{work.source} <Link to="/{-$locale}/recommendation" params={{ locale: locale === 'fr' ? 'fr' : undefined }}>{work.link}</Link></p>
+          <ul className="rows">
+            {work.items.map((item) => (
+              <li className="row" key={item.name}>
+                <h4>{item.name}</h4>
+                <div>
+                  <p className="role">{item.role}</p>
+                  <p>{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

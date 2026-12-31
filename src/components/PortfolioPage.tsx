@@ -1,4 +1,5 @@
 import type { Messages } from '~/locales/en'
+import type { WorkCopy } from '~/locales/work.en'
 import { MessagesProvider, type Locale } from '~/i18n/config'
 import type { ContactFlash } from '~/server/flash'
 import { SiteHeader } from './SiteHeader'
@@ -9,9 +10,10 @@ import { SectionHeader } from './SectionHeader'
 import { ContactPanel, type ContactStatus } from './ContactPanel'
 import { sections } from '~/data/portfolio'
 
-export function PortfolioPage({ locale, messages, flash, status }: {
+export function PortfolioPage({ locale, messages, work, flash, status }: {
   locale: Locale
   messages: Messages
+  work: WorkCopy
   flash: ContactFlash | null
   status: ContactStatus
 }) {
@@ -23,7 +25,7 @@ export function PortfolioPage({ locale, messages, flash, status }: {
       <SiteHeader locale={locale} page="home" items={items} />
       <main className="main" id="main" tabIndex={-1}>
         <Hero locale={locale} />
-        <WorkSection />
+        <WorkSection locale={locale} work={work} />
         <ExperienceSection />
         <RecommendationSection locale={locale} />
         <AboutSection locale={locale} />

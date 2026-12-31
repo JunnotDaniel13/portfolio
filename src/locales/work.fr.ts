@@ -1,0 +1,14 @@
+import type { WorkCopy } from './work.en'
+
+export const work: WorkCopy = {
+  heading: 'Chez Solar Transit Ltd',
+  source: 'D’après ma lettre de recommandation.',
+  link: 'Lire la lettre',
+  items: [
+    { name: 'Application de conception solaire et de simulation de toiture', role: 'L’un des deux principaux développeurs', text: 'Placement interactif de panneaux solaires avec gestion des collisions avec les obstacles, visualiseur de toiture en trois dimensions et intégration des capacités de simulation PVGIS.' },
+    { name: 'Plateforme client PVGIS', role: 'Développement', text: 'Inscription et connexion via les réseaux sociaux, gestion de dossiers, abonnements et paiements, authentification unique avec Solar Site Visit (SSV) et appairage d’appareils en temps réel.' },
+    { name: 'Moteur PDF en temps réel', role: 'Co-développement', text: 'L’application de consultation de PDF et son API, avec diffusion en direct de la progression, prise en charge des langues écrites de droite à gauche et internationalisation.' },
+    { name: 'Infrastructure applicative réutilisable', role: 'Développement', text: 'Fonctions partagées de notification, de workflow et de traduction au sein d’un socle Laravel utilisé par plusieurs applications.' },
+    { name: 'Solar Rent et systèmes opérationnels', role: 'Contribution', text: 'Workflows SMS, pré-validation de financement et import de factures en masse, ainsi que des tableaux de bord analytiques ERP et Odoo.' },
+  ],
+}

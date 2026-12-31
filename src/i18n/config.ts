@@ -1,6 +1,7 @@
 import { createContext, createElement, useContext, type ReactNode } from 'react'
 import type { Messages } from '~/locales/en'
 import type { SeoCopy } from '~/locales/seo.en'
+import type { WorkCopy } from '~/locales/work.en'
 
 export const locales = ['en', 'fr'] as const
 export type Locale = (typeof locales)[number]
@@ -38,6 +39,11 @@ export async function loadMessages(locale: Locale): Promise<Messages> {
 export async function loadSeoCopy(locale: Locale): Promise<SeoCopy> {
   const { seo } = locale === 'fr' ? await import('~/locales/seo.fr') : await import('~/locales/seo.en')
   return seo
+}
+
+export async function loadWorkCopy(locale: Locale): Promise<WorkCopy> {
+  const { work } = locale === 'fr' ? await import('~/locales/work.fr') : await import('~/locales/work.en')
+  return work
 }
 
 type LeafKeys<T, Prefix extends string = ''> = {
