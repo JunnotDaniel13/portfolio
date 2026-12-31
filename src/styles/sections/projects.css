@@ -326,3 +326,41 @@ details>p {
     transform: scale(.93)
   }
 }
+
+.compass {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  margin-top: 5rem
+}
+
+.compass img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 1rem
+}
+
+.compass h3 {
+  font-size: 1.75rem;
+  color: var(--sun);
+  margin: .25rem 0 .75rem
+}
+
+.compass p {
+  color: var(--muted);
+  margin: 0 0 1.25rem;
+  max-width: 56ch
+}
+
+.compass p.kind {
+  margin: 0;
+  font-weight: 600;
+  font-size: .9rem
+}
+
+@media (min-width:860px) {
+  .compass {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr)
+  }
+}

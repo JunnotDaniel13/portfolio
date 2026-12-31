@@ -102,6 +102,15 @@ test('the five work areas from the letter are listed in both languages, with wor
   }
 })
 
+test('SheetCompass is shown with its screenshot and live link in both languages', async ({ page }) => {
+  for (const path of ['/', '/fr']) {
+    await page.goto(path)
+    await expect(page.locator('.compass a')).toHaveAttribute('href', 'https://sheetcompass.com/')
+    await page.locator('.compass img').scrollIntoViewIfNeeded()
+    await expect.poll(() => page.locator('.compass img').evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0)
+  }
+})
+
 test('the sidebar highlight returns to the first section at the top of the page', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true')

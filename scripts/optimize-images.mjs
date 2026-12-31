@@ -48,6 +48,13 @@ for (const screen of screens) {
   }
 }
 
+for (const width of [720, 1440]) {
+  const image = sharp(path.join(root, 'assets-src', 'projects', 'sheetcompass', 'home.png')).resize(width, Math.round(width * 10 / 16))
+  const target = path.join(output, `sheetcompass-home-${width}.webp`)
+  console.log(`${path.basename(target)}: ${await writeCapped(image, target, 'webp', 90 * 1024)} bytes`)
+  written.push(target)
+}
+
 const profileSource = path.join(root, 'assets-src', 'profile.png')
 await emit(sharp(profileSource).resize(220, 220, { fit: 'cover' }), 'profile', 'png', 30 * 1024, 60 * 1024)
 await emit(sharp(profileSource).resize(440, 440, { fit: 'cover' }), 'profile-440', 'png', 60 * 1024, 160 * 1024)

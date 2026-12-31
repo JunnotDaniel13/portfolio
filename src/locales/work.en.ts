@@ -4,6 +4,12 @@ export const work = {
   heading: 'At Solar Transit Ltd',
   source: 'As described in my recommendation letter.',
   link: 'Read the letter',
+  compass: {
+    kind: 'My own website',
+    text: 'A spreadsheet tutorial site I built with React, Vite and TanStack Router. Its pages are generated as complete HTML and served by Cloudflare. Excel and Google Sheets videos, each with a practice file.',
+    link: 'Visit sheetcompass.com',
+    alt: 'Sheet Compass home page: Excel tutorials with a practice file for every video',
+  },
   items: [
     { name: 'Solar design and roof-simulation application', role: 'One of its two principal developers', text: 'Interactive solar-panel placement with obstacle collision handling, a three-dimensional roof viewer and integration with PVGIS simulation capabilities.' },
     { url: 'https://pvgis.com/en', linkLabel: 'Visit pvgis.com', name: 'PVGIS client platform', role: 'Developer', text: 'Registration and social sign-in, folder management, subscription and payment functionality, single sign-on with Solar Site Visit (SSV), and real-time device pairing.' },

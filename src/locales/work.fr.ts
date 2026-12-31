@@ -4,6 +4,12 @@ export const work: WorkCopy = {
   heading: 'Chez Solar Transit Ltd',
   source: 'D’après ma lettre de recommandation.',
   link: 'Lire la lettre',
+  compass: {
+    kind: 'Mon propre site',
+    text: 'Un site de tutoriels sur les tableurs que j’ai développé avec React, Vite et TanStack Router. Ses pages sont générées en HTML complet et servies par Cloudflare. Des vidéos Excel et Google Sheets, chacune avec un fichier d’exercice.',
+    link: 'Voir sheetcompass.com',
+    alt: 'Page d’accueil de Sheet Compass : des tutoriels Excel avec un fichier d’exercice pour chaque vidéo',
+  },
   items: [
     { name: 'Application de conception solaire et de simulation de toiture', role: 'L’un des deux principaux développeurs', text: 'Placement interactif de panneaux solaires avec gestion des collisions avec les obstacles, visualiseur de toiture en trois dimensions et intégration des capacités de simulation PVGIS.' },
     { url: 'https://pvgis.com/fr', linkLabel: 'Voir pvgis.com', name: 'Plateforme client PVGIS', role: 'Développement', text: 'Inscription et connexion via les réseaux sociaux, gestion de dossiers, abonnements et paiements, authentification unique avec Solar Site Visit (SSV) et appairage d’appareils en temps réel.' },
