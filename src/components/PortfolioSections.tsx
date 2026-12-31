@@ -44,6 +44,7 @@ export function WorkSection({ locale, work }: { locale: Locale; work: WorkCopy }
                 <p className="role">{item.role}</p>
                 <h4>{item.name}</h4>
                 <p>{item.text}</p>
+                {item.url && <a href={item.url} target="_blank" rel="noreferrer">{item.linkLabel}</a>}
               </li>
             ))}
           </ul>

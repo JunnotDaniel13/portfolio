@@ -92,13 +92,13 @@ test('no section heading spills out of its column at laptop widths', async ({ pa
   }
 })
 
-test('the five work areas from the letter are listed in both languages, without extra claims in links', async ({ page }) => {
+test('the five work areas from the letter are listed in both languages, with working links', async ({ page }) => {
   for (const path of ['/', '/fr']) {
     await page.goto(path)
     await expect(page.locator('.company-card')).toHaveCount(5)
     await expect(page.locator('.company')).toContainText('PVGIS')
-    await expect(page.locator('.company a')).toHaveCount(1) // no invented project URLs
-    await expect(page.locator('.company a')).toHaveAttribute('href', path === '/' ? '/recommendation' : '/fr/recommendation')
+    await expect(page.locator('.company-card a')).toHaveAttribute('href', `https://pvgis.com/${path === '/' ? 'en' : 'fr'}`)
+    await expect(page.locator('.company-source a')).toHaveAttribute('href', path === '/' ? '/recommendation' : '/fr/recommendation')
   }
 })
 

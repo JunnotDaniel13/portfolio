@@ -6,7 +6,7 @@ export const work = {
   link: 'Read the letter',
   items: [
     { name: 'Solar design and roof-simulation application', role: 'One of its two principal developers', text: 'Interactive solar-panel placement with obstacle collision handling, a three-dimensional roof viewer and integration with PVGIS simulation capabilities.' },
-    { name: 'PVGIS client platform', role: 'Developer', text: 'Registration and social sign-in, folder management, subscription and payment functionality, single sign-on with Solar Site Visit (SSV), and real-time device pairing.' },
+    { url: 'https://pvgis.com/en', linkLabel: 'Visit pvgis.com', name: 'PVGIS client platform', role: 'Developer', text: 'Registration and social sign-in, folder management, subscription and payment functionality, single sign-on with Solar Site Visit (SSV), and real-time device pairing.' },
     { name: 'Real-time PDF engine', role: 'Co-developer', text: 'The PDF viewing application and its API, including live progress streaming, right-to-left language support and internationalisation.' },
     { name: 'Reusable application infrastructure', role: 'Developer', text: 'Shared notifications, workflow and translation capabilities within a Laravel foundation used across multiple applications.' },
     { name: 'Solar Rent and operational systems', role: 'Contributor', text: 'SMS workflows, financing pre-validation and bulk invoice uploads, alongside ERP and Odoo analytics dashboards.' },

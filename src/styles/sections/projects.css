@@ -257,6 +257,12 @@ details>p {
   font-weight: 600
 }
 
+.company-card a {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-weight: 600
+}
+
 .company-card:first-child {
   background: var(--sun);
   border-color: var(--sun)
