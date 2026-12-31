@@ -47,7 +47,7 @@ export const projects = [
 ] as const
 
 export const experiences = [
-  { id: 'solar', company: 'FINAMAD', stack: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Laravel', 'FastAPI', 'PostgreSQL', 'MySQL', 'Docker'] },
+  { id: 'solar', company: 'Solar Transit Ltd (FINAMAD)', stack: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Laravel', 'FastAPI', 'PostgreSQL', 'MySQL', 'Docker'] },
 ] as const
 
 export const skillGroups = [

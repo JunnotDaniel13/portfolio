@@ -28,7 +28,7 @@ export const messages: Messages = {
     monogram: 'JD — Jerenason Junnot Daniel',
   },
   hero: {
-    status: 'Actuellement : développement web full-stack chez FINAMAD, Antananarivo',
+    status: 'Développement web full-stack à Antananarivo, à l’écoute de nouvelles opportunités',
     title: 'Du JavaScript full-stack, de la base de données au navigateur.',
     write: 'Écrire un message',
     copy: 'Copier l’adresse e-mail',
@@ -98,7 +98,7 @@ export const messages: Messages = {
     stack: 'Stack :',
     solar: {
       title: 'Développeur web full-stack',
-      period: 'mai 2023 – aujourd’hui',
+      period: 'mai 2023 – déc. 2026',
       b1: 'Conception et développement de plateformes de leasing solaire intégrant un simulateur d’indexation énergétique sur 20 ans et un calculateur de ROI, réduisant de 35 % le délai de création de devis.',
       b2: 'Pilotage du développement de portails d’administration B2B pour gérer les simulations d’entreprise, l’inventaire des équipements et plus de 500 contrats de location sur l’ensemble de leur cycle de vie.',
       b3: 'Architecture d’un système d’authentification par jetons JWT et de génération automatisée de rapports PDF utilisé par plus de 100 installateurs solaires internationaux.',
