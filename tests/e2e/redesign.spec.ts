@@ -98,6 +98,7 @@ test('the five work areas from the letter are listed in both languages, without 
     await expect(page.locator('.company .row')).toHaveCount(5)
     await expect(page.locator('.company')).toContainText('PVGIS')
     await expect(page.locator('.company a')).toHaveCount(1) // no invented project URLs
+    await expect(page.locator('.company a')).toHaveAttribute('href', path === '/' ? '/recommendation' : '/fr/recommendation')
   }
 })
 

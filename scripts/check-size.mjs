@@ -30,7 +30,7 @@ async function firstLoad(roots) {
 }
 const pages = {}
 for (const locale of ['en', 'fr']) {
-  pages[`home ${locale}`] = await firstLoad([entry, one('_-_locale_-'), one(`${locale}-`)])
+  pages[`home ${locale}`] = await firstLoad([entry, one('_-_locale_-'), one(`${locale}-`), one(`work.${locale}-`)])
   pages[`seo ${locale}`] = await firstLoad([entry, one('seo-'), one(`${locale}-`), one(`seo.${locale}-`)])
 }
 for (const [name, { bytes, chunks }] of Object.entries(pages)) console.log(`first load (${name}): ${bytes} bytes gz = ${chunks.join(' + ')}`)
