@@ -78,7 +78,7 @@ export function WorkSection({ locale, work }: { locale: Locale; work: WorkCopy }
         <article className="compass">
           <img src={imageUrl('sheetcompass-home-1440.webp')} srcSet={`${imageUrl('sheetcompass-home-720.webp')} 720w, ${imageUrl('sheetcompass-home-1440.webp')} 1440w`} sizes="(min-width:860px) 640px, 94vw" width="1440" height="900" alt={work.compass.alt} loading="lazy" decoding="async" />
           <div>
-            <p className="kind">{work.compass.kind}</p>
+            <p className="role">{work.compass.kind}</p>
             <h3>SheetCompass</h3>
             <p>{work.compass.text}</p>
             <a className="btn" href="https://sheetcompass.com/" target="_blank" rel="noreferrer">{work.compass.link}</a>

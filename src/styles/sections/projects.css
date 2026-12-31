@@ -331,20 +331,23 @@ details>p {
   display: grid;
   gap: 1.5rem 2.5rem;
   align-items: center;
-  margin-top: 5rem
+  margin-top: 5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--surface)
 }
 
 .compass img {
   width: 100%;
   height: auto;
-  border: 1px solid var(--rule);
-  border-radius: 1rem
+  border-radius: .5rem
 }
 
 .compass h3 {
   font-size: 1.75rem;
   color: var(--sun);
-  margin: .25rem 0 .75rem
+  margin: 1rem 0 .5rem
 }
 
 .compass p {
@@ -353,10 +356,15 @@ details>p {
   max-width: 56ch
 }
 
-.compass p.kind {
+.compass p.role {
+  display: inline-block;
   margin: 0;
-  font-weight: 600;
-  font-size: .9rem
+  padding: .2rem .75rem;
+  border: 1px solid var(--sun);
+  border-radius: 999px;
+  color: var(--sun);
+  font-size: .85rem;
+  font-weight: 600
 }
 
 @media (min-width:860px) {
