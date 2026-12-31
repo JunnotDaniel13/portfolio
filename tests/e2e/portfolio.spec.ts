@@ -76,7 +76,7 @@ test('hero fold gates in English and French', async ({ page }) => {
     }
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto(locale || '/')
-    const firstProject = await page.locator('.proj h3').first().boundingBox()
+    const firstProject = await page.locator('#work h3').first().boundingBox()
     expect(firstProject && firstProject.y < 800).toBe(true)
     await page.screenshot({ path: `docs/design/built/desktop${locale || '-en'}-800.png`, fullPage: false })
   }

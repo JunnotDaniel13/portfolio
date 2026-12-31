@@ -206,7 +206,7 @@ details>p {
 }
 
 .company {
-  margin-top: 4rem
+  margin-bottom: 5rem
 }
 
 .company h3 {
@@ -219,27 +219,67 @@ details>p {
   margin: .5rem 0 1.5rem
 }
 
-.company h4 {
+.company-grid {
+  list-style: none;
   margin: 0;
-  font-size: 1.15rem;
-  line-height: 1.3
+  padding: 0;
+  display: grid;
+  gap: 1rem
 }
 
-.company .row p {
+.company-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--surface)
+}
+
+.company-card h4 {
+  margin: 1rem 0 .5rem;
+  font-size: 1.25rem;
+  line-height: 1.25
+}
+
+.company-card p {
   margin: 0;
-  max-width: 68ch;
   color: var(--muted)
 }
 
-.company .row p.role {
-  color: var(--text);
-  font-weight: 600;
-  margin-bottom: .25rem
+.company-card p.role {
+  padding: .2rem .75rem;
+  border: 1px solid var(--sun);
+  border-radius: 999px;
+  color: var(--sun);
+  font-size: .85rem;
+  font-weight: 600
 }
 
-@media (min-width:860px) {
-  .company .row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr)
+.company-card:first-child {
+  background: var(--sun);
+  border-color: var(--sun)
+}
+
+.company-card:first-child :is(h4, p, p.role) {
+  color: #0f1736;
+  border-color: #0f1736
+}
+
+.company-card:first-child h4 {
+  font-size: 1.75rem
+}
+
+@media (min-width:700px) {
+  .company-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+  .company-card:first-child {
+    grid-column: 1 / -1
+  }
+  .company-card:first-child p:last-child {
+    max-width: 68ch
   }
 }
 

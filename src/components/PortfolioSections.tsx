@@ -35,6 +35,19 @@ export function WorkSection({ locale, work }: { locale: Locale; work: WorkCopy }
     <section id="work" className="band night" aria-labelledby="h-work">
       <div className="wrap">
         <SectionHeader id="work" titleKey="sections.work" />
+        <div className="company">
+          <h3>{work.heading}</h3>
+          <p className="company-source">{work.source} <Link to="/{-$locale}/recommendation" params={{ locale: locale === 'fr' ? 'fr' : undefined }}>{work.link}</Link></p>
+          <ul className="company-grid">
+            {work.items.map((item) => (
+              <li className="company-card" key={item.name}>
+                <p className="role">{item.role}</p>
+                <h4>{item.name}</h4>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
         {projects.map((project) => {
           const name = t(`projects.${project.id}.name`)
           // Same sentences as the catalog, grouped into three columns: features, teams and security, the rest.
@@ -61,21 +74,6 @@ export function WorkSection({ locale, work }: { locale: Locale; work: WorkCopy }
             </article>
           )
         })}
-        <div className="company">
-          <h3>{work.heading}</h3>
-          <p className="company-source">{work.source} <Link to="/{-$locale}/recommendation" params={{ locale: locale === 'fr' ? 'fr' : undefined }}>{work.link}</Link></p>
-          <ul className="rows">
-            {work.items.map((item) => (
-              <li className="row" key={item.name}>
-                <h4>{item.name}</h4>
-                <div>
-                  <p className="role">{item.role}</p>
-                  <p>{item.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   )
