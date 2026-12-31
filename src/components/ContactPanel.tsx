@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import type { Locale } from '~/i18n/config'
 import type { ContactErrors } from '~/server/contact-schema'
 import type { ContactFlash } from '~/server/flash'
-import { ContactDetails } from './PortfolioSections'
+import { ContactDetails } from './SiteChrome'
 import '~/lib/contact-capture'
 
 const LazyContactForm = lazy(() => import('./ContactForm'))

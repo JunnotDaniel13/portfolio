@@ -1,12 +1,4 @@
 @media (forced-colors:active) {
-  body {
-    background: Canvas;
-    color: CanvasText
-  }
-
-  .numeral {
-    display: none
-  }
 
   .btn,
   .btn-i,
@@ -15,18 +7,24 @@
   input,
   textarea,
   .chips li,
+  .tab label,
+  .stack li a,
+  .depth,
   .statusbox {
-    border-color: CanvasText
+    border: 1px solid CanvasText
   }
 
-  .btn.primary {
+  .btn.primary,
+  .btn.sun {
     background: ButtonFace;
     color: ButtonText
   }
 
-  .proj .thumb {
-    filter: none !important;
-    border-color: CanvasText
+  .tab input:checked+label,
+  .seg button[aria-pressed=true] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText
   }
 
   summary::after {
@@ -37,27 +35,38 @@
     outline-color: Highlight
   }
 
-  .menu a[aria-current]::before,
-  .rail li a[aria-current]::before {
+  .sheet {
+    -webkit-mask-image: none;
+    mask-image: none
+  }
+}
+
+@media (forced-colors:active) {
+  .menu a[aria-current]::after {
+    forced-color-adjust: none;
     background: Highlight
   }
 }
 
 @media print {
-  :root {
+  :root:root,
+  .night {
     --bg: #fff;
+    --surface: #fff;
+    --tint: #fff;
     --text: #000;
     --muted: #222;
-    --subtle: #222;
+    --subtle: #333;
+    --accent: #000;
     --rule: #999;
-    --bar-h: 0
+    --bar-h: 0rem
   }
 
   body {
     display: block;
     background: #fff;
     color: #000;
-    font-size: 11pt
+    font-size: 10.5pt
   }
 
   .rail,
@@ -66,62 +75,73 @@
   .no-js-nav,
   .skip,
   .actions,
-  .theme-control,
-  .numeral,
-  details,
+  .stack,
+  .tour,
+  .tour-note,
+  .sheet-link,
+  .viewer-head p,
+  .viewer-after,
   form,
-  .soc {
+  .soc,
+  footer {
     display: none !important
   }
 
-  .main {
+  .band,
+  .hero {
+    padding: .75rem 0
+  }
+
+  .wrap {
     max-width: none;
     padding: 0
   }
 
-  .hero {
-    padding-bottom: 1rem
-  }
-
-  section {
-    break-inside: avoid;
-    margin-top: 1.5rem;
-    padding-top: 1rem
-  }
-
-  .proj,
+  .split,
+  .exp,
+  .contact,
+  .rec,
   .about,
-  .contact {
+  .hero-grid {
     display: block
   }
 
-  .proj>picture {
-    display: none
+  .split>:first-child,
+  .exp header {
+    position: static
   }
 
-  .work {
-    gap: 1rem
+  h2 {
+    font-size: 16pt;
+    margin-bottom: .5rem
+  }
+
+  h1 {
+    font-size: 22pt
+  }
+
+  .about picture {
+    display: none
   }
 
   .print-only {
     display: block
   }
 
-  .chips li {
-    border: 1px solid #999
+  /* The letter prints as a clean document. */
+  .viewer-head {
+    display: none
+  }
+
+  .paper {
+    box-shadow: none;
+    padding: 0;
+    max-width: none
   }
 
   a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 9pt;
     overflow-wrap: anywhere
-  }
-
-  a[href^="mailto:"]::after {
-    content: "";
-  }
-
-  footer {
-    margin-top: 2rem
   }
 }

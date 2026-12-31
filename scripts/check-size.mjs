@@ -38,7 +38,7 @@ console.log(`lazy contact: ${sizes.get(contact)} bytes gz (${contact})`)
 for (const { bytes } of Object.values(pages)) if (bytes > 130_000) throw new Error(`First-load JS gate failed: ${bytes} > 130000 bytes gz`)
 if (sizes.get(contact) > 45_000) throw new Error(`Contact chunk gate failed: ${sizes.get(contact)} > 45000 bytes gz`)
 
-for (const [file, cap] of [['geist-latin-wght-normal.woff2', 45 * 1024], ['geist-mono-latin-wght-normal.woff2', 30 * 1024]]) {
+for (const [file, cap] of [['bricolage-latin-wght-normal.woff2', 45 * 1024], ['instrument-latin-wght-normal.woff2', 30 * 1024]]) {
   const size = (await stat(path.join(root, 'src', 'assets', file))).size
   console.log(`${file}: ${size} bytes`)
   if (size > cap) throw new Error(`${file} exceeds ${cap} bytes`)
@@ -46,7 +46,8 @@ for (const [file, cap] of [['geist-latin-wght-normal.woff2', 45 * 1024], ['geist
 for (const file of await readdir(path.join(root, 'public', 'images'))) {
   const size = (await stat(path.join(root, 'public', 'images', file))).size
   const isWebp = file.endsWith('.webp')
-  const cap = file.startsWith('profile') ? (isWebp ? 30 : 60) * 1024 : (isWebp ? 60 : 120) * 1024
+    // Profile portraits: 220px (hero avatar) and 440px (about). Pulse tour screens: WebP only.
+  const cap = file.startsWith('profile-440') ? (isWebp ? 60 : 160) * 1024 : file.startsWith('profile') ? (isWebp ? 30 : 60) * 1024 : 90 * 1024
   if (size > cap) throw new Error(`${file} exceeds ${cap} bytes`)
 }
 console.log('All JavaScript, font and image size gates passed.')

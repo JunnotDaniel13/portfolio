@@ -3,8 +3,8 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { chromium } from '@playwright/test'
 
 const font = (name) => readFileSync(new URL(`../src/assets/${name}`, import.meta.url)).toString('base64')
-const sans = font('geist-latin-wght-normal.woff2')
-const mono = font('geist-mono-latin-wght-normal.woff2')
+const display = font('bricolage-latin-wght-normal.woff2')
+const body = font('instrument-latin-wght-normal.woff2')
 
 const images = {
   'home-en': ['Full-stack JavaScript developer', 'From the database to the browser.'],
@@ -18,15 +18,18 @@ const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_C
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
 for (const [name, [kicker, heading]] of Object.entries(images)) {
   await page.setContent(`<style>
-    @font-face { font-family: Geist; src: url(data:font/woff2;base64,${sans}); font-weight: 100 900 }
-    @font-face { font-family: GeistMono; src: url(data:font/woff2;base64,${mono}); font-weight: 100 900 }
-    body { margin: 0; width: 1200px; height: 630px; box-sizing: border-box; padding: 80px; display: flex; flex-direction: column; justify-content: space-between; background: #0b0d12; color: #e8eaf0; font-family: Geist; border-top: 12px solid #5eead4 }
-    p { margin: 0; font: 26px GeistMono; color: #9aa3b5 }
-    .kicker { color: #5eead4 }
-    h1 { margin: 0; font-size: 68px; line-height: 1.12; letter-spacing: -0.02em; max-width: 1000px; text-wrap: balance }
-    footer { display: flex; justify-content: space-between; font-size: 30px; font-weight: 600 }
+    @font-face { font-family: Display; src: url(data:font/woff2;base64,${display}); font-weight: 200 800 }
+    @font-face { font-family: Body; src: url(data:font/woff2;base64,${body}); font-weight: 400 700 }
+    body { margin: 0; width: 1200px; height: 630px; display: grid; grid-template-columns: 1fr 250px; background: #eef1f9; color: #0f1736; font-family: Body }
+    main { box-sizing: border-box; height: 630px; padding: 72px 56px 64px 72px; display: flex; flex-direction: column; justify-content: space-between }
+    p { margin: 0; font-size: 28px; font-weight: 600; color: #2636c4 }
+    h1 { margin: 0; font: 750 70px/1.04 Display; letter-spacing: -0.03em; text-wrap: balance }
+    footer { display: flex; justify-content: space-between; font-size: 26px; font-weight: 600 }
+    footer span:last-child { color: #545d80; font-weight: 400 }
+    aside { display: grid; grid-template-rows: repeat(5, 1fr) }
+    aside i:nth-child(1) { background: #fff } aside i:nth-child(2) { background: #cdd6fb } aside i:nth-child(3) { background: #2f42cf; box-shadow: inset 14px 0 #ffb224 } aside i:nth-child(4) { background: #1c2788 } aside i:nth-child(5) { background: #0f1736 }
   </style>
-  <p class="kicker">${kicker}</p><h1>${heading}</h1><footer><span>Jerenason Junnot Daniel</span><p>junnotdaniel.vercel.app</p></footer>`)
+  <main><p>${kicker}</p><h1>${heading}</h1><footer><span>Jerenason Junnot Daniel</span><span>junnotdaniel.vercel.app</span></footer></main><aside><i></i><i></i><i></i><i></i><i></i></aside>`)
   await page.evaluate(() => document.fonts.ready)
   await page.screenshot({ path: `public/og/${name}.png` })
 }

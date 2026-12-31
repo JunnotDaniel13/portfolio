@@ -1,40 +1,118 @@
-dl.exp {
+.exp {
   display: grid;
-  gap: 1.5rem;
-  margin: 0
+  gap: 2.5rem
 }
 
-dl.exp div {
-  border-top: 1px solid var(--rule);
-  padding-top: .75rem
+.exp header h3 {
+  font-size: 1.5rem;
+  margin-bottom: .5rem
 }
 
-dl.exp dt {
-  font-weight: 600
+.when {
+  color: var(--subtle);
+  font-weight: 600;
+  margin: 0 0 1rem
 }
 
-dl.exp dd {
-  margin: .15rem 0 0
-}
-
-dl.exp dd.stack {
-  margin-top: .75rem;
-  font-size: .875rem;
+.used {
+  font-size: .95rem;
   color: var(--muted)
 }
 
-dl.exp dd.stack strong {
-  color: var(--text);
-  font-weight: 600
+.used strong {
+  color: var(--text)
 }
 
-.bullets {
-  margin: .6rem 0 0;
-  padding-inline-start: 1.1rem
+.depths {
+  display: grid;
+  gap: 3px
 }
 
-.bullets li {
-  margin: .4rem 0;
-  max-width: 68ch;
-  color: var(--muted)
+/* The bar on the left of each block repeats the hero's layer colour, light to deep. */
+.depth {
+  background: var(--surface);
+  border-inline-start: 10px solid var(--swatch);
+  border-radius: .35rem;
+  padding: 1.25rem 1.25rem 1.25rem 1.1rem;
+  scroll-margin-top: 1rem
+}
+
+.depth:nth-child(1) {
+  --swatch: #b9c5f8
+}
+
+.depth:nth-child(2) {
+  --swatch: #7f91ee
+}
+
+.depth:nth-child(3) {
+  --swatch: #3b4fd8
+}
+
+.depth:nth-child(4) {
+  --swatch: #2a36a0
+}
+
+.depth:nth-child(5) {
+  --swatch: #141c55
+}
+
+:root[data-theme=dark] .depth:nth-child(5) {
+  --swatch: #5661b8
+}
+
+.depth:target {
+  box-shadow: 0 0 0 3px var(--accent)
+}
+
+.depth h4 {
+  font-size: 1.1rem;
+  margin: 0 0 .35rem
+}
+
+.depth ul {
+  list-style: none;
+  margin: 0;
+  padding: 0
+}
+
+.depth li {
+  color: var(--muted);
+  max-width: 66ch
+}
+
+.depth li+li {
+  margin-top: .75rem
+}
+
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme]) .depth:nth-child(5) {
+    --swatch: #5661b8
+  }
+}
+
+@media (min-width:760px) {
+  .depth {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.5rem
+  }
+
+  .depth h4 {
+    margin: 0
+  }
+}
+
+@media (min-width:960px) {
+  .exp {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    gap: 3rem;
+    align-items: start
+  }
+
+  .exp header {
+    position: sticky;
+    top: calc(var(--bar-h) + 2rem)
+  }
 }

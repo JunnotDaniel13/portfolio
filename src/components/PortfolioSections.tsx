@@ -1,51 +1,66 @@
 import { Link } from '@tanstack/react-router'
-import { imageSrcSet, imageUrl } from '~/lib/images'
-import { education, experiences, personal, projects, skillGroups } from '~/data/portfolio'
+import { imageUrl } from '~/lib/images'
+import { education, experiences, layers, projects, pulseScreens, skillGroups } from '~/data/portfolio'
+import { letterFacts } from '~/data/letter-excerpt'
 import { useCopy, type Locale, type MessageKey } from '~/i18n/config'
 import { NoBreakHyphen } from './NoBreakHyphen'
 import { SectionHeader } from './SectionHeader'
 
+// Screen switcher built on native radio buttons: it works before hydration and without JavaScript, and arrow
+// keys move between screens. Hidden screens are lazy images, so they cost nothing until they are chosen.
+function PulseTour() {
+  const t = useCopy()
+  return (
+    <fieldset className="tour">
+      <legend className="sr-only">{t('tour.label')}</legend>
+      {pulseScreens.map((screen, index) => (
+        <span className="tab" key={screen}>
+          <input type="radio" name="pulse-screen" id={`screen-${screen}`} defaultChecked={index === 0} />
+          <label htmlFor={`screen-${screen}`}>{t(`tour.${screen}`)}</label>
+        </span>
+      ))}
+      <div className="stage">
+        {pulseScreens.map((screen) => (
+          <img key={screen} className={`shot shot-${screen}`} src={imageUrl(`pulse-${screen}-1440.webp`)} srcSet={`${imageUrl(`pulse-${screen}-720.webp`)} 720w, ${imageUrl(`pulse-${screen}-1440.webp`)} 1440w`} sizes="(min-width:1240px) 1160px, 94vw" width="1440" height="900" alt={screen === 'overview' ? t('projects.pulse.alt') : t(`tour.${screen}Alt`)} loading="lazy" decoding="async" />
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
 export function WorkSection() {
   const t = useCopy()
   return (
-    <section id="work" aria-labelledby="h-work">
-      <SectionHeader id="work" number="01" titleKey="sections.work" metaKey="sections.workMeta" />
-      <ul className="work">
-        {projects.map((project, index) => {
+    <section id="work" className="band night" aria-labelledby="h-work">
+      <div className="wrap">
+        <SectionHeader id="work" titleKey="sections.work" />
+        {projects.map((project) => {
           const name = t(`projects.${project.id}.name`)
-          const summary = t(`projects.${project.id}.summary`)
-          const description = t(`projects.${project.id}.description`)
-                    const demo = 'demo' in project ? project.demo : undefined // links render only when a real URL exists
+          // Same sentences as the catalog, grouped into three columns: features, teams and security, the rest.
+          const [first, second, ...rest] = t(`projects.${project.id}.description`).split(/(?<=\.) (?=\p{Lu})/u)
+          const demo = 'demo' in project ? project.demo : undefined // links render only when a real URL exists
           return (
-            <li key={project.id}>
-              <article className="proj">
-                <picture>
-                  <source type="image/webp" srcSet={imageSrcSet(project.image, 'webp')} sizes="(min-width:640px) 24rem, 6rem" />
-                  <img className="thumb" src={imageUrl(`${project.image}-480.${project.imageExt}`)} srcSet={imageSrcSet(project.image, project.imageExt)} sizes="(min-width:640px) 24rem, 6rem" width="960" height="600" alt={t(`projects.${project.id}.alt`)} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-                </picture>
-                <div>
-                  <h3>{name}</h3>
-                  <div className="mono role"><NoBreakHyphen>{t(`projects.${project.id}.role`)}</NoBreakHyphen></div>
-                  <p>{summary}</p>
-                  <ul className="chips" aria-label="Technologies">{project.tools.map((tool) => <li key={tool}><NoBreakHyphen>{tool}</NoBreakHyphen></li>)}</ul>
-                  {demo && (
-                    <p className="proj-links">
-                      <a href={demo} target="_blank" rel="noreferrer">{t('projects.demo')}<span className="sr-only"> — {name} {t('hero.newTab')}</span></a>
-                    </p>
-                  )}
-                  {description.length > summary.length + 40 && (
-                    <details>
-                      <summary>{t('projects.details')}<span className="sr-only"> — {name}</span></summary>
-                      <p>{description}</p>
-                    </details>
-                  )}
-                  <p className="print-only">{description}</p>
-                </div>
-              </article>
-            </li>
+            <article className="proj" key={project.id}>
+              <div className="proj-head">
+                <h3>{name}</h3>
+                <p><NoBreakHyphen>{t(`projects.${project.id}.summary`)}</NoBreakHyphen></p>
+                {demo && <a className="btn sun" href={demo} target="_blank" rel="noreferrer">{t('projects.demo')}<span className="sr-only"> — {name} {t('hero.newTab')}</span></a>}
+              </div>
+              <PulseTour />
+              <p className="tour-note">{t('tour.note')}</p>
+              <div className="proj-about">
+                <p><NoBreakHyphen>{first}</NoBreakHyphen></p>
+                <p><NoBreakHyphen>{second}</NoBreakHyphen></p>
+                <p><NoBreakHyphen>{rest.join(' ')}</NoBreakHyphen></p>
+              </div>
+              <div className="proj-foot">
+                <p className="role">{t(`projects.${project.id}.role`)}</p>
+                <ul className="chips" aria-label="Technologies">{project.tools.map((tool) => <li key={tool}><NoBreakHyphen>{tool}</NoBreakHyphen></li>)}</ul>
+              </div>
+            </article>
           )
         })}
-      </ul>
+      </div>
     </section>
   )
 }
@@ -53,20 +68,59 @@ export function WorkSection() {
 export function ExperienceSection() {
   const t = useCopy()
   return (
-    <section id="experience" aria-labelledby="h-experience">
-      <SectionHeader id="experience" number="02" titleKey="sections.experience" metaKey="sections.experienceMeta" />
-      <dl className="exp">{experiences.map(({ id, company, bullets, stack }) => (
-        <div key={id}>
-          <dt>{t(`experience.${id}.title`)} · {company}</dt>
-          <dd className="mono">{t(`experience.${id}.period`)}</dd>
-          <dd>
-            <ul className="bullets">{Array.from({ length: bullets }, (_, index) => (
-              <li key={index}>{t(`experience.${id}.b${index + 1}` as MessageKey)}</li>
-            ))}</ul>
-          </dd>
-          <dd className="stack"><strong>{t('experience.stack')}</strong> {stack.join(', ')}</dd>
+    <section id="experience" className="band" aria-labelledby="h-experience">
+      <div className="wrap">
+        <SectionHeader id="experience" titleKey="sections.experience" />
+        {experiences.map(({ id, company, stack }) => (
+          <article className="exp" key={id}>
+            <header>
+              <h3>{t(`experience.${id}.title`)}, {company}</h3>
+              <p className="when">{t(`experience.${id}.period`)}</p>
+              <p className="used"><strong>{t('experience.stack')}</strong> {stack.join(', ')}</p>
+            </header>
+            <div className="depths">
+              {layers.map((layer) => (
+                <div className="depth" id={`layer-${layer.id}`} key={layer.id} tabIndex={-1}>
+                  <h4>{t(`layers.${layer.id}` as MessageKey)}</h4>
+                  <ul>{layer.bullets.map((bullet) => <li key={bullet}>{t(`experience.${id}.b${bullet}` as MessageKey)}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function RecommendationSection({ locale }: { locale: Locale }) {
+  const t = useCopy()
+  const params = { locale: locale === 'fr' ? 'fr' as const : undefined }
+  return (
+    <section id="recommendation" className="band tint" aria-labelledby="h-recommendation">
+      <div className="wrap rec">
+        <div>
+          <SectionHeader id="recommendation" titleKey="sections.recommendation" />
+          <figure>
+            <blockquote lang="en" cite={letterFacts.pdf}><p>“{letterFacts.quote}”</p></blockquote>
+            <figcaption lang="en"><strong>{letterFacts.signer}</strong><span>{letterFacts.signerRole}, {letterFacts.signerCompany}</span><time dateTime={letterFacts.dateTime}>{letterFacts.date}</time></figcaption>
+          </figure>
+          <div className="actions">
+            <Link className="btn primary" to="/{-$locale}/recommendation" params={params}>{t('letter.read')}</Link>
+            <a className="btn" href={letterFacts.pdf} download>{t('letter.download')}</a>
+          </div>
         </div>
-      ))}</dl>
+        <Link className="sheet-link" to="/{-$locale}/recommendation" params={params} aria-label={t('letter.preview')}>
+          <span className="sheet" lang="en" aria-hidden="true">
+            <span className="letterhead">{letterFacts.letterhead}</span>
+            <span className="sheet-title">{letterFacts.title}</span>
+            <span>{letterFacts.date}</span>
+            <span>{letterFacts.salutation}</span>
+            <b>{letterFacts.subject}</b>
+            <span>{letterFacts.opening}</span>
+          </span>
+        </Link>
+      </div>
     </section>
   )
 }
@@ -74,11 +128,15 @@ export function ExperienceSection() {
 export function AboutSection({ locale }: { locale: Locale }) {
   const t = useCopy()
   return (
-    <section id="about" aria-labelledby="h-about">
-      <SectionHeader id="about" number="03" titleKey="sections.about" metaKey="sections.aboutMeta" />
-      <div className="about">
-        <picture><source type="image/webp" srcSet={imageUrl('profile.webp')} /><img src={imageUrl('profile.png')} width="220" height="220" alt={t('about.imageAlt')} loading="lazy" decoding="async" /></picture>
-        <div><p>{t('about.first')}</p><p>{t('about.second')}</p><p>{t('about.seo')} <Link to="/{-$locale}/seo" params={{ locale: locale === 'fr' ? 'fr' : undefined }}>{t('about.seoLink')}</Link></p></div>
+    <section id="about" className="band" aria-labelledby="h-about">
+      <div className="wrap about">
+        <picture><source type="image/webp" srcSet={imageUrl('profile-440.webp')} /><img src={imageUrl('profile-440.png')} width="440" height="440" alt={t('about.imageAlt')} loading="lazy" decoding="async" /></picture>
+        <div>
+          <SectionHeader id="about" titleKey="sections.about" />
+          <p className="first">{t('about.first')}</p>
+          <p>{t('about.second')}</p>
+          <p>{t('about.seo')} <Link to="/{-$locale}/seo" params={{ locale: locale === 'fr' ? 'fr' : undefined }}>{t('about.seoLink')}</Link></p>
+        </div>
       </div>
     </section>
   )
@@ -87,14 +145,18 @@ export function AboutSection({ locale }: { locale: Locale }) {
 export function SkillsSection() {
   const t = useCopy()
   return (
-    <section id="skills" className="sk" aria-labelledby="h-skills">
-      <SectionHeader id="skills" number="04" titleKey="sections.skills" metaKey="sections.skillsMeta" />
-      {skillGroups.map((group) => (
-        <div className="skill-group" key={group.id}>
-          <h3>{t(`skills.${group.id}` as MessageKey)}</h3>
-          <ul className="chips">{group.skills.map((skill) => <li key={skill}><NoBreakHyphen>{skill}</NoBreakHyphen></li>)}</ul>
+    <section id="skills" className="band tint" aria-labelledby="h-skills">
+      <div className="wrap split">
+        <SectionHeader id="skills" titleKey="sections.skills" />
+        <div className="rows">
+          {skillGroups.map((group) => (
+            <div className="row" key={group.id}>
+              <h3>{t(`skills.${group.id}` as MessageKey)}</h3>
+              <ul className="inline-list">{group.skills.map((skill) => <li key={skill}><NoBreakHyphen>{skill}</NoBreakHyphen></li>)}</ul>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
     </section>
   )
 }
@@ -102,35 +164,22 @@ export function SkillsSection() {
 export function EducationSection() {
   const t = useCopy()
   return (
-    <section id="education" aria-labelledby="h-education">
-      <SectionHeader id="education" number="05" titleKey="sections.education" metaKey="sections.educationMeta" />
-      <ol className="edu">{education.map(({ id, institution }) => (
-        <li key={id}>
-          <strong>{t(`education.${id}.title`)}</strong>
-          <div>{institution}</div>
-          <div className="mono">{t(`education.${id}.period`)}</div>
-          <p className="course">{t(`education.${id}.coursework`)}</p>
-        </li>
-      ))}</ol>
+    <section id="education" className="band" aria-labelledby="h-education">
+      <div className="wrap split">
+        <SectionHeader id="education" titleKey="sections.education" />
+        <ol className="rows edu">
+          {education.map(({ id, institution }) => (
+            <li className="row" key={id}>
+              <p className="when">{t(`education.${id}.period`)}</p>
+              <div>
+                <h3>{t(`education.${id}.title`)}</h3>
+                <p>{institution}</p>
+                <p className="course">{t(`education.${id}.coursework`)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   )
-}
-
-export function ContactDetails() {
-  const t = useCopy()
-  return (
-    <div>
-      <address>
-        <a href={`mailto:${personal.email}`}>{personal.email}</a>
-        <a href={`tel:${personal.phoneHref}`}>{personal.phone}</a>
-        <span>{personal.address}</span>
-      </address>
-      <ul className="soc">{personal.social.map(({ label, href }) => <li key={label}><a href={href} target="_blank" rel="noreferrer">{label}<span className="sr-only"> {t('hero.newTab')}</span></a></li>)}</ul>
-    </div>
-  )
-}
-
-export function SiteFooter() {
-  const t = useCopy()
-  return <footer><span>{t('footer.copyright')} · </span><a href={personal.source} target="_blank" rel="noreferrer">{t('footer.source')}<span className="sr-only"> {t('hero.newTab')}</span></a></footer>
 }

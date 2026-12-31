@@ -6,10 +6,8 @@ import sharp from 'sharp'
 const root = process.cwd()
 const output = path.join(root, 'public', 'images')
 await mkdir(output, { recursive: true })
-// [source file, output name]. The fallback <img> keeps the source's own format (jpg/png); WebP is served first.
-const projects = [
-  ['pulse.png', 'pulse'],
-]
+// Screens of the Pulse demo, shown in the project tour. WebP only.
+const screens = ['overview', 'users', 'team', 'billing', 'command', 'dark']
 
 const encoders = {
   webp: (image, quality) => image.clone().webp({ quality }).toBuffer(),
@@ -40,17 +38,19 @@ async function emit(image, name, ext, webpCap, fallbackCap) {
   }
 }
 
-for (const [source, name] of projects) {
-  const ext = path.extname(source).slice(1)
-  for (const width of [192, 480, 960]) {
+for (const screen of screens) {
+  for (const width of [720, 1440]) {
     const height = Math.round(width * 10 / 16)
-    const image = sharp(path.join(root, 'assets-src', 'projects', source)).resize(width, height, { fit: 'cover', position: 'top' })
-    await emit(image, `${name}-${width}`, ext, 60 * 1024, 120 * 1024)
+    const image = sharp(path.join(root, 'assets-src', 'projects', 'pulse-tour', `${screen}.png`)).resize(width, height, { fit: 'cover', position: 'top' })
+    const target = path.join(output, `pulse-${screen}-${width}.webp`)
+    console.log(`${path.basename(target)}: ${await writeCapped(image, target, 'webp', 90 * 1024)} bytes`)
+    written.push(target)
   }
 }
 
-const profile = sharp(path.join(root, 'assets-src', 'profile.png')).resize(220, 220, { fit: 'cover' })
-await emit(profile, 'profile', 'png', 30 * 1024, 60 * 1024)
+const profileSource = path.join(root, 'assets-src', 'profile.png')
+await emit(sharp(profileSource).resize(220, 220, { fit: 'cover' }), 'profile', 'png', 30 * 1024, 60 * 1024)
+await emit(sharp(profileSource).resize(440, 440, { fit: 'cover' }), 'profile-440', 'png', 60 * 1024, 160 * 1024)
 
 const files = await Promise.all(written.map((file) => stat(file)))
 if (files.some((file) => file.size === 0)) throw new Error('An optimized image is empty')

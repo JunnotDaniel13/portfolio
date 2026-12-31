@@ -3,7 +3,8 @@ import { MessagesProvider, type Locale } from '~/i18n/config'
 import type { ContactFlash } from '~/server/flash'
 import { SiteHeader } from './SiteHeader'
 import { Hero } from './Hero'
-import { AboutSection, EducationSection, ExperienceSection, SiteFooter, SkillsSection, WorkSection } from './PortfolioSections'
+import { AboutSection, EducationSection, ExperienceSection, RecommendationSection, SkillsSection, WorkSection } from './PortfolioSections'
+import { SiteFooter } from './SiteChrome'
 import { SectionHeader } from './SectionHeader'
 import { ContactPanel, type ContactStatus } from './ContactPanel'
 import { sections } from '~/data/portfolio'
@@ -14,7 +15,7 @@ export function PortfolioPage({ locale, messages, flash, status }: {
   flash: ContactFlash | null
   status: ContactStatus
 }) {
-  const items = sections.map(({ id, number }) => ({ id, number, label: messages.nav[id] }))
+  const items = sections.map(({ id }) => ({ id, label: messages.nav[id] }))
 
   return (
     <MessagesProvider messages={messages}>
@@ -24,15 +25,19 @@ export function PortfolioPage({ locale, messages, flash, status }: {
         <Hero locale={locale} />
         <WorkSection />
         <ExperienceSection />
+        <RecommendationSection locale={locale} />
         <AboutSection locale={locale} />
         <SkillsSection />
         <EducationSection />
-        <section id="contact" aria-labelledby="h-contact">
-          <SectionHeader id="contact" number="06" titleKey="sections.contact" metaKey="sections.contactMeta" />
-          <ContactPanel locale={locale} flash={flash} status={status} />
+        <section id="contact" className="band night" aria-labelledby="h-contact">
+          <div className="wrap">
+            <SectionHeader id="contact" titleKey="sections.contact" />
+            <p className="intro">{messages.sections.contactMeta}</p>
+            <ContactPanel locale={locale} flash={flash} status={status} />
+          </div>
         </section>
-        <SiteFooter />
       </main>
+      <SiteFooter />
     </MessagesProvider>
   )
 }

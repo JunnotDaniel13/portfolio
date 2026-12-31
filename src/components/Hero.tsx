@@ -1,6 +1,7 @@
 import { useEffect, useState, type MouseEvent } from 'react'
-import { personal } from '~/data/portfolio'
-import { useCopy, type Locale } from '~/i18n/config'
+import { layers, personal } from '~/data/portfolio'
+import { useCopy, type Locale, type MessageKey } from '~/i18n/config'
+import { imageUrl } from '~/lib/images'
 import { NoBreakHyphen } from './NoBreakHyphen'
 
 export function Hero({ locale }: { locale: Locale }) {
@@ -41,16 +42,39 @@ export function Hero({ locale }: { locale: Locale }) {
 
   return (
     <div id="top" className="hero">
-      <p className="mono status"><NoBreakHyphen>{t('hero.status')}</NoBreakHyphen></p>
-      <h1><NoBreakHyphen>{t('hero.title')}</NoBreakHyphen></h1>
-      <div className="actions">
-        <a className="btn primary" href="#contact" onClick={focusContact}>{t('hero.write')}</a>
-        <button className={`btn js-only${copied ? ' copied' : ''}`} type="button" onClick={copyEmail}>{copied && <span aria-hidden="true"></span>}<span>{copied ? t('hero.copied') : t('hero.copy')}</span></button>
-        <a className="btn" href={personal.resume[locale]} target="_blank" rel="noreferrer" hrefLang={locale}>{t('hero.resume')}<span className="sr-only"> {t('hero.newTab')}</span></a>
+      <div className="wrap hero-grid">
+        <div>
+          <p className="status"><NoBreakHyphen>{t('hero.status')}</NoBreakHyphen></p>
+          <h1>
+            <span className="who">
+              <picture><source type="image/webp" srcSet={imageUrl('profile.webp')} /><img src={imageUrl('profile.png')} width="56" height="56" alt="" /></picture>
+              <span>{personal.name}</span>
+            </span>{' '}
+            <span className="statement"><NoBreakHyphen>{t('hero.title')}</NoBreakHyphen></span>
+          </h1>
+          <div className="actions">
+            <a className="btn primary" href="#contact" onClick={focusContact}>{t('hero.write')}</a>
+            <button className={`btn js-only${copied ? ' copied' : ''}`} type="button" onClick={copyEmail}><span>{copied ? t('hero.copied') : t('hero.copy')}</span></button>
+            <a className="btn" href={personal.resume[locale]} target="_blank" rel="noreferrer" hrefLang={locale}>{t('hero.resume')}<span className="sr-only"> {t('hero.newTab')}</span></a>
+          </div>
+          <a className="email" id="hero-email" href={`mailto:${personal.email}`}>{personal.email}</a>
+          <span className="sr-only" role="status" aria-live="polite">{copyStatus}</span>
+          <p className="lede"><NoBreakHyphen>{t('hero.lede')}</NoBreakHyphen></p>
+        </div>
+        <nav className="stack" aria-label={t('layers.heading')}>
+          <p className="stack-title" aria-hidden="true">{t('layers.heading')}</p>
+          <ol>
+            {layers.map((layer) => (
+              <li key={layer.id}>
+                <a href={`#layer-${layer.id}`}>
+                  <strong>{t(`layers.${layer.id}` as MessageKey)}</strong>
+                  <span>{layer.tools.join(', ')}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </div>
-      <a className="email" id="hero-email" href={`mailto:${personal.email}`}>{personal.email}</a>
-      <span className="sr-only" role="status" aria-live="polite">{copyStatus}</span>
-      <p className="lede"><NoBreakHyphen>{t('hero.lede')}</NoBreakHyphen></p>
     </div>
   )
 }

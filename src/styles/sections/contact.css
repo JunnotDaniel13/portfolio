@@ -1,35 +1,48 @@
 .contact {
   display: grid;
-  gap: 2.5rem
+  gap: 3rem
 }
 
 .contact address {
   font-style: normal;
-  color: var(--muted);
   display: grid;
-  gap: .4rem;
-  margin-bottom: 1.25rem;
+  gap: .25rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
   overflow-wrap: anywhere
+}
+
+.contact address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  justify-self: start
+}
+
+.contact .big-mail {
+  font: 700 clamp(1.15rem, 2.4vw, 1.75rem) var(--display)
 }
 
 .contact ul.soc {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: .1rem
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem
 }
 
 .contact ul.soc a {
   display: inline-flex;
   min-height: 44px;
-  align-items: center
+  align-items: center;
+  font-weight: 600
 }
 
 form {
   display: grid;
   gap: 1rem;
-  max-width: 34rem;
+  max-width: 36rem;
   width: 100%;
   position: relative
 }
@@ -41,7 +54,7 @@ label {
 }
 
 .hint {
-  font-size: .85rem;
+  font-size: .875rem;
   color: var(--subtle);
   margin: 0 0 .35rem
 }
@@ -50,20 +63,20 @@ label {
   color: var(--warn)
 }
 
-input,
+form input:not([type=radio]),
 textarea {
   width: 100%;
   font: 400 1rem var(--sans);
   color: var(--text);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: .5rem;
+  border: 1.5px solid var(--border);
+  border-radius: .6rem;
   padding: .65rem .8rem;
-  min-height: 44px
+  min-height: 46px
 }
 
 textarea {
-  min-height: 8rem;
+  min-height: 9rem;
   resize: vertical
 }
 
@@ -93,14 +106,15 @@ textarea {
   margin: .35rem 0 0
 }
 
-input[aria-invalid=true],
+form input[aria-invalid=true],
 textarea[aria-invalid=true] {
   border-color: var(--error);
   border-width: 2px
 }
 
 @media (min-width:900px) {
-  .contact {
-    grid-template-columns: 1fr 1.2fr
+  .night .wrap:not(.split) .contact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 5rem
   }
 }

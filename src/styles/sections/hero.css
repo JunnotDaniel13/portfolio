@@ -1,68 +1,166 @@
 .hero {
-  padding-bottom: 1.5rem
+  padding: 1.25rem 0 3.5rem
+}
+
+.hero-grid {
+  display: grid;
+  gap: 3rem
+}
+
+.hero-grid>* {
+  min-width: 0
 }
 
 .status {
+  color: var(--subtle);
+  font-size: .9rem;
   margin: 0 0 1rem
 }
 
 h1 {
-  font: 800 clamp(1.875rem, 5vw + .5rem, 3.5rem)/1.05 var(--sans);
-  letter-spacing: -.03em;
-  margin: 0 0 1.25rem;
-  text-wrap: balance;
-  max-width: 26ch
+  font-size: clamp(2rem, 2.6vw + 1rem, 3.5rem);
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -.032em;
+  margin: 0 0 1.5rem
 }
 
-.actions {
+.who {
   display: flex;
-  flex-wrap: wrap;
-  gap: .75rem;
+  align-items: center;
+  gap: .7rem;
+  font-size: 1.125rem;
+  letter-spacing: 0;
+  color: var(--accent);
   margin-bottom: 1rem
+}
+
+.who picture {
+  flex: none
+}
+
+.who img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover
+}
+
+.statement {
+  display: block;
+  max-width: 21ch
+}
+
+.hero .actions {
+  margin-bottom: .75rem
+}
+
+.email {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  margin-bottom: .75rem
+}
+
+.lede {
+  color: var(--muted);
+  max-width: 54ch;
+  margin: 0
 }
 
 .btn.copied,
 .btn.copied:hover {
   background: var(--accent);
-  color: var(--on-accent);
   border-color: var(--accent);
-  animation: copy-pop .35s ease-out
+  color: var(--on-accent)
 }
 
-@keyframes copy-pop {
-  0% {
-    transform: scale(1)
-  }
-
-  40% {
-    transform: scale(1.06)
-  }
-
-  100% {
-    transform: scale(1)
-  }
+/* The cross-section: one application cut open, from what the visitor sees down to where the data rests. */
+.stack-title {
+  font: 600 .9rem var(--sans);
+  color: var(--subtle);
+  margin: 0 0 .6rem
 }
 
-.email {
-  display: block;
-  font: 500 1rem var(--mono);
-  margin: 0 0 1rem;
-  overflow-wrap: anywhere
+.stack ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 3px
 }
 
-.lede {
-  color: var(--muted);
-  font-size: 1.15rem;
-  max-width: 60ch;
-  margin: 0
+.stack li a {
+  display: grid;
+  gap: .2rem;
+  min-height: 5.25rem;
+  align-content: center;
+  padding: 1rem 1.25rem;
+  border-radius: .35rem;
+  text-decoration: none;
+  background: var(--layer);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 var(--sun)
+}
+
+.stack li a:hover,
+.stack li a:focus-visible {
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: inset 10px 0 0 var(--sun)
+}
+
+.stack strong {
+  font: 700 1.5rem/1.1 var(--display);
+  letter-spacing: -.01em
+}
+
+.stack span {
+  font-size: .9rem
+}
+
+.stack li:nth-child(1) {
+  --layer: #fff;
+  --ink: #0f1736
+}
+
+.stack li:nth-child(2) {
+  --layer: #cdd6fb;
+  --ink: #0f1736
+}
+
+.stack li:nth-child(3) {
+  --layer: #2f42cf;
+  --ink: #fff
+}
+
+.stack li:nth-child(4) {
+  --layer: #1c2788;
+  --ink: #fff
+}
+
+.stack li:nth-child(5) {
+  --layer: #0f1736;
+  --ink: #fff
+}
+
+.stack li:first-child a {
+  border-radius: 1.5rem 1.5rem .35rem .35rem
+}
+
+.stack li:last-child a {
+  border-radius: .35rem .35rem 1.5rem 1.5rem;
+  border: 1px solid #3a4580
 }
 
 .statusbox {
-  border: 1px solid var(--border);
-  border-inline-start: 4px solid var(--error);
-  border-radius: .5rem;
+  border: 1.5px solid var(--border);
+  border-inline-start: 5px solid var(--error);
+  border-radius: .6rem;
   padding: .9rem 1rem;
-  margin-bottom: 1.25rem;
   background: var(--surface)
 }
 
@@ -84,8 +182,56 @@ h1 {
   padding-inline-start: 1.1rem
 }
 
-@media (prefers-reduced-motion:reduce) {
-  .btn.copied {
-    animation: none
+@media (min-width:960px) {
+  .hero {
+    padding: 1.75rem 0 2.25rem
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 4rem;
+    align-items: center
+  }
+}
+
+/* One entrance: the layers settle into place. Transform only, so nothing is ever hidden or low-contrast. */
+@media (prefers-reduced-motion:no-preference) {
+  .stack li {
+    animation: settle .7s cubic-bezier(.2, .8, .2, 1) backwards
+  }
+
+  .stack li:nth-child(1) {
+    --from: -40px
+  }
+
+  .stack li:nth-child(2) {
+    animation-delay: .07s
+  }
+
+  .stack li:nth-child(3) {
+    animation-delay: .14s
+  }
+
+  .stack li:nth-child(4) {
+    animation-delay: .21s
+  }
+
+  .stack li:nth-child(5) {
+    animation-delay: .28s
+  }
+
+  .stack li a {
+    transition: box-shadow .2s ease, translate .2s ease
+  }
+
+  .stack li a:hover,
+  .stack li a:focus-visible {
+    translate: -6px 0
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(var(--from, -26px))
   }
 }

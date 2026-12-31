@@ -3,20 +3,21 @@ import type { Messages } from '~/locales/en'
 import type { CaseStudy, SeoCopy } from '~/locales/seo.en'
 import { MessagesProvider, type Locale } from '~/i18n/config'
 import { ContactPanel } from './ContactPanel'
-import { SiteFooter } from './PortfolioSections'
+import { SiteFooter } from './SiteChrome'
 import { SiteHeader } from './SiteHeader'
 
 const sectionIds = ['services', 'method', 'cases', 'tools', 'why', 'contact'] as const
 type SectionId = (typeof sectionIds)[number]
-const numberOf = (id: SectionId) => String(sectionIds.indexOf(id) + 1).padStart(2, '0')
-
-function Section({ id, heading, meta, children }: { id: SectionId; heading: string; meta: string; children: ReactNode }) {
+function Section({ id, heading, meta, tone = '', children }: { id: SectionId; heading: string; meta: string; tone?: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`h-${id}`}>
-      <span className="numeral" aria-hidden="true">{numberOf(id)}</span>
-      <h2 id={`h-${id}`} tabIndex={-1}>{heading}</h2>
-      <p className="mono meta">{meta}</p>
-      {children}
+    <section id={id} className={`band ${tone}`} aria-labelledby={`h-${id}`}>
+      <div className="wrap split">
+        <div>
+          <h2 id={`h-${id}`} tabIndex={-1}>{heading}</h2>
+          <p className="intro">{meta}</p>
+        </div>
+        <div>{children}</div>
+      </div>
     </section>
   )
 }
@@ -24,7 +25,7 @@ function Section({ id, heading, meta, children }: { id: SectionId; heading: stri
 function CaseArticle({ study, copy, newTab }: { study: CaseStudy; copy: SeoCopy['cases']; newTab: string }) {
   return (
     <article className="case" id={`case-${study.id}`}>
-      <p className="mono">{study.kind}</p>
+      <p className="kind">{study.kind}</p>
       <h3>{study.name}</h3>
       <p>{study.overview}</p>
       {study.table && (
@@ -51,14 +52,15 @@ function CaseArticle({ study, copy, newTab }: { study: CaseStudy; copy: SeoCopy[
 }
 
 export function SeoPage({ locale, messages, copy }: { locale: Locale; messages: Messages; copy: SeoCopy }) {
-  const items = sectionIds.map((id) => ({ id, number: numberOf(id), label: copy.nav[id] }))
+  const items = sectionIds.map((id) => ({ id, label: copy.nav[id] }))
   return (
     <MessagesProvider messages={messages}>
       <a className="skip" href="#main">{messages.nav.skip}</a>
       <SiteHeader locale={locale} page="seo" items={items} />
       <main className="main" id="main" tabIndex={-1}>
         <div id="top" className="hero">
-          <p className="mono status">{copy.hero.status}</p>
+          <div className="wrap">
+          <p className="status">{copy.hero.status}</p>
           <h1>{copy.hero.heading}</h1>
           <p className="lede">{copy.hero.lede}</p>
           <div className="actions seo-actions">
@@ -66,6 +68,7 @@ export function SeoPage({ locale, messages, copy }: { locale: Locale; messages: 
             <a className="btn" href="#cases">{copy.hero.cases}</a>
           </div>
           <p className="seo-note">{copy.hero.promise}</p>
+          </div>
         </div>
 
         <Section id="services" heading={copy.services.heading} meta={copy.services.meta}>
@@ -73,7 +76,7 @@ export function SeoPage({ locale, messages, copy }: { locale: Locale; messages: 
           <p className="seo-note">{copy.services.excluded}</p>
         </Section>
 
-        <Section id="method" heading={copy.method.heading} meta={copy.method.meta}>
+        <Section id="method" tone="tint" heading={copy.method.heading} meta={copy.method.meta}>
           <ol className="seo-steps">{copy.method.steps.map((step) => <li key={step.title}><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>
         </Section>
 
@@ -82,11 +85,11 @@ export function SeoPage({ locale, messages, copy }: { locale: Locale; messages: 
           {copy.cases.items.map((study) => <CaseArticle key={study.id} study={study} copy={copy.cases} newTab={messages.hero.newTab} />)}
         </Section>
 
-        <Section id="tools" heading={copy.tools.heading} meta={copy.tools.meta}>
+        <Section id="tools" tone="tint" heading={copy.tools.heading} meta={copy.tools.meta}>
           {copy.tools.groups.map((group) => (
-            <div className="skill-group" key={group.title}>
+            <div className="row" key={group.title}>
               <h3>{group.title}</h3>
-              <ul className="chips">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              <ul className="inline-list">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
             </div>
           ))}
           <p className="seo-note">{copy.tools.ai}</p>
@@ -96,12 +99,12 @@ export function SeoPage({ locale, messages, copy }: { locale: Locale; messages: 
           <ul className="seo-grid">{copy.why.items.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</ul>
         </Section>
 
-        <Section id="contact" heading={copy.contact.heading} meta={copy.contact.meta}>
+        <Section id="contact" tone="night" heading={copy.contact.heading} meta={copy.contact.meta}>
           <p className="seo-intro">{copy.contact.intro}</p>
           <ContactPanel locale={locale} flash={null} status={null} />
         </Section>
-        <SiteFooter />
       </main>
+      <SiteFooter />
     </MessagesProvider>
   )
 }

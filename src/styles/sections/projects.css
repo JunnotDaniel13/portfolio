@@ -1,63 +1,146 @@
-.work {
+#work {
+  padding-top: 2.5rem
+}
+
+#work h2 {
+  margin-bottom: 1.25rem
+}
+
+.proj-head {
+  display: grid;
+  gap: .75rem 2rem;
+  margin-bottom: 1.75rem
+}
+
+.proj-head h3 {
+  font-size: 1.75rem;
+  color: var(--sun)
+}
+
+.proj-head p {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--muted)
+}
+
+.proj-head .btn {
+  justify-self: start
+}
+
+.tour {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem
+}
+
+.tab {
+  position: relative;
+  display: inline-flex
+}
+
+.tab input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer
+}
+
+.tab label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--muted);
+  margin: 0
+}
+
+.tab label:hover {
+  border-color: var(--text);
+  color: var(--text)
+}
+
+.tab input:checked+label {
+  background: var(--sun);
+  border-color: var(--sun);
+  color: #0f1736
+}
+
+.tab input:focus-visible+label {
+  outline: 3px solid var(--text);
+  outline-offset: 3px
+}
+
+.stage {
+  width: 100%;
+  margin-top: .8rem;
+  padding: clamp(.35rem, 1vw, .75rem);
+  background: #232d66;
+  border-radius: var(--radius)
+}
+
+.shot {
+  display: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/10;
+  border-radius: .5rem;
+  background: #fff
+}
+
+.tour:has(#screen-overview:checked) .shot-overview,
+.tour:has(#screen-users:checked) .shot-users,
+.tour:has(#screen-team:checked) .shot-team,
+.tour:has(#screen-billing:checked) .shot-billing,
+.tour:has(#screen-command:checked) .shot-command,
+.tour:has(#screen-dark:checked) .shot-dark {
+  display: block
+}
+
+.tour-note {
+  font-size: .875rem;
+  color: var(--subtle);
+  margin: .75rem 0 0
+}
+
+.proj-foot {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule)
+}
+
+.proj-foot .role {
+  font-weight: 600
+}
+
+.chips,
+.inline-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  flex-direction: column;
-  gap: 2.25rem
+  flex-wrap: wrap
 }
 
-.proj {
-  display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
-  gap: 1rem;
-  align-items: start
+.chips {
+  gap: .4rem
 }
 
-.proj>picture {
-  display: block;
-  width: 6rem;
-  height: 6rem
-}
-
-.proj .thumb {
-  display: block;
-  width: 6rem;
-  height: 6rem;
-  border-radius: .75rem;
-  object-fit: cover;
-  object-position: top;
-  border: 1px solid var(--border);
-  background: var(--surface)
-}
-
-:root[data-theme=dark] .proj .thumb,
-:root:not([data-theme]) .proj .thumb {
-  filter: brightness(.9) contrast(.96)
-}
-
-:root[data-theme=light] .proj .thumb {
-  filter: none
-}
-
-.role {
-  margin-top: .25rem
-}
-
-.proj p {
-  margin: .35rem 0 .75rem;
-  color: var(--muted)
-}
-
-.proj-links {
-  margin: .75rem 0 0
-}
-
-.proj-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600
+.chips li {
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: .2rem .8rem;
+  font-size: .875rem
 }
 
 details {
@@ -66,13 +149,12 @@ details {
 
 summary {
   min-height: 44px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: .5rem;
+  gap: .6rem;
   cursor: pointer;
   color: var(--accent);
   font-weight: 600;
-  font-size: .95rem;
   list-style: none
 }
 
@@ -82,8 +164,8 @@ summary::-webkit-details-marker {
 
 summary::after {
   content: "";
-  width: .55rem;
-  height: .55rem;
+  width: .5rem;
+  height: .5rem;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg) translateY(-2px)
@@ -93,31 +175,70 @@ details[open] summary::after {
   transform: rotate(-135deg) translateY(-2px)
 }
 
-details p {
-  margin: .25rem 0 0
+details>p {
+  max-width: 72ch;
+  color: var(--muted);
+  margin: .5rem 0 0
 }
 
-@media (prefers-color-scheme:light) {
-  :root:not([data-theme]) .proj .thumb {
-    filter: none
+/* Without :has() the switcher can't work, so show the overview and drop the tabs. */
+@supports not selector(:has(*)) {
+  .tab {
+    display: none
+  }
+
+  .shot-overview {
+    display: block
   }
 }
 
-@media (min-width:640px) {
-  .proj {
-    grid-template-columns: minmax(0, 40%) 1fr;
-    gap: 1.5rem
+.proj-about {
+  display: grid;
+  gap: 1rem 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  margin-top: 1.5rem
+}
+
+.proj-about p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem
+}
+
+@media (min-width:860px) {
+  .proj-head {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  summary::after {
+    transition: transform .2s
   }
 
-  .proj>picture {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16/10
+  .shot {
+    animation: screen-in .35s ease
   }
 
-  .proj .thumb {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16/10
+  /* Progressive: the screen grows into place as it scrolls into view. */
+  @supports (animation-timeline:view()) {
+    .stage {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%
+    }
+  }
+}
+
+@keyframes screen-in {
+  from {
+    transform: scale(.985)
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: scale(.93)
   }
 }

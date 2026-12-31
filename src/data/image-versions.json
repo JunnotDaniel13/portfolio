@@ -1,10 +1,18 @@
 {
+  "profile-440.png": "debc841223",
+  "profile-440.webp": "f2db68c4f5",
   "profile.png": "e500bb8bd1",
   "profile.webp": "0f98a9d13b",
-  "pulse-192.png": "a13a825ac9",
-  "pulse-192.webp": "f359f603cd",
-  "pulse-480.png": "b2a46a25c1",
-  "pulse-480.webp": "d7f2145962",
-  "pulse-960.png": "31a0dcfc92",
-  "pulse-960.webp": "d6670f1e21"
+  "pulse-billing-1440.webp": "eef3c99bf1",
+  "pulse-billing-720.webp": "821a425aa5",
+  "pulse-command-1440.webp": "d5741879bf",
+  "pulse-command-720.webp": "0e1d4c7af8",
+  "pulse-dark-1440.webp": "ade2d0fe4a",
+  "pulse-dark-720.webp": "b332dffe35",
+  "pulse-overview-1440.webp": "32cbdf7ecf",
+  "pulse-overview-720.webp": "675e917e11",
+  "pulse-team-1440.webp": "f6bc3f4c24",
+  "pulse-team-720.webp": "ec6520b9a1",
+  "pulse-users-1440.webp": "ca6ccdfb22",
+  "pulse-users-720.webp": "0cabb170db"
 }

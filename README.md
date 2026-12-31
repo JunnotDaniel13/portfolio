@@ -20,7 +20,7 @@ The contact form works without JavaScript. Actual delivery needs at least one co
 
 ```bash
 npm run dev          # TanStack Start/Vite development server
-npm run assets       # copy capped WOFF2 fonts and generate responsive AVIF/WebP images
+npm run assets       # copy capped WOFF2 fonts and generate capped, responsive WebP (and PNG portrait) images
 npm run build        # assets + production build + TypeScript check
 npm start            # run .output/server/index.mjs (after npm run build)
 npm test             # Vitest unit/data/security tests
@@ -130,6 +130,8 @@ The container listens on port 3000 and Compose maps it to <http://localhost:3001
 ## Architecture
 
 - `src/routes/{-$locale}/index.tsx`: optional locale prefix, localized catalogs, SEO, validated contact outcomes.
+- `src/routes/{-$locale}/recommendation.tsx`: the full recommendation letter (`/recommendation`, `/fr/recommendation`). `src/data/letter.ts` and `letter-excerpt.ts` hold another person’s words: keep them verbatim. The public PDF has the signer’s phone and email removed; do not replace it with the original without the signer’s consent.
+- `assets-src/projects/pulse-tour/`: screens of the public Pulse demo (sample data) shown in the project tour.
 - `src/components/`: SSR-first portfolio UI; the enhanced contact form is a lazy Suspense boundary with a native POST fallback.
 - `src/server/`: Zod Mini schema, Start server functions, raw no-JS POST route, signed flash cookie, origin checks, capped rate limiting and `Promise.allSettled` delivery.
 - `src/start.ts`: Start CSRF middleware plus security/cache headers. Production configuration is checked in the server request hook, never while Vite is building/prerendering.
@@ -140,4 +142,4 @@ The base pages currently use SSR with `Cache-Control: public, max-age=0, must-re
 
 ## Accessibility and content limits
 
-The UI includes keyboard focus handoff, non-colour active states, 44 px targets, reduced-motion/forced-colour support, native form constraints, live status regions and print styles. Automated checks do not replace the manual screen-reader checklist. Project demo/source URLs are omitted unless supplied by the owner; no placeholder links are rendered.
+The UI includes keyboard focus handoff, non-colour active states, targets of at least 32 px (44 px for primary controls), reduced-motion/forced-colour support, native form constraints, live status regions and print styles. Automated checks do not replace the manual screen-reader checklist. Project demo/source URLs are omitted unless supplied by the owner; no placeholder links are rendered.

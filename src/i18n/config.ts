@@ -13,6 +13,10 @@ export function localePath(locale: Locale) {
   return locale === 'fr' ? '/fr' : '/'
 }
 
+export function letterPath(locale: Locale) {
+  return locale === 'fr' ? '/fr/recommendation' : '/recommendation'
+}
+
 export function seoPath(locale: Locale) {
   return locale === 'fr' ? '/fr/seo' : '/seo'
 }

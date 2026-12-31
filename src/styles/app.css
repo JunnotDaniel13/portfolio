@@ -1,14 +1,15 @@
 /* Order matters: later files win ties in the cascade. Each file owns one part of the page. */
 @import './sections/base.css';       /* fonts, tokens, reset, typography, utilities */
-@import './sections/layout.css';     /* page shell: .main, sidebar grid */
+@import './sections/layout.css';     /* page shell: .wrap, .band, .split */
 @import './sections/buttons.css';    /* .btn */
-@import './sections/header.css';     /* top bar, mobile menu, side rail, language/theme controls */
+@import './sections/header.css';     /* desktop header, compact bar and menu, language/theme controls */
 @import './sections/hero.css';
 @import './sections/projects.css';
-@import './sections/skills.css';     /* also owns .chips, shared with projects */
+@import './sections/skills.css';     /* ruled rows, shared with education and /seo */
 @import './sections/experience.css';
 @import './sections/education.css';
 @import './sections/about.css';
+@import './sections/letter.css';     /* recommendation preview and document viewer */
 @import './sections/contact.css';
 @import './sections/seo.css';        /* /seo page */
 @import './sections/footer.css';

@@ -1,26 +1,35 @@
 .about {
   display: grid;
-  gap: 1.5rem
+  gap: 2rem
+}
+
+.about picture {
+  display: block;
+  max-width: 22rem
 }
 
 .about img {
-  width: 220px;
-  height: 220px;
-  max-width: 100%;
-  border-radius: 1rem;
-  object-fit: cover;
-  border: 1px solid var(--rule)
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.5rem 1.5rem .35rem .35rem
 }
 
 .about p {
-  max-width: 68ch;
-  margin: 0 0 1rem;
+  max-width: 62ch;
   color: var(--muted)
 }
 
-@media (min-width:760px) {
+.about p.first {
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--text)
+}
+
+@media (min-width:860px) {
   .about {
-    grid-template-columns: 220px 1fr;
-    gap: 2.5rem
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 5rem;
+    align-items: center
   }
 }

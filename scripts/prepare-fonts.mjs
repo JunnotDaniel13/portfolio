@@ -5,8 +5,8 @@ const root = process.cwd()
 const output = path.join(root, 'src', 'assets')
 await mkdir(output, { recursive: true })
 const fonts = [
-  ['node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2', 'geist-latin-wght-normal.woff2', 45 * 1024],
-  ['node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2', 'geist-mono-latin-wght-normal.woff2', 30 * 1024],
+  ['node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2', 'bricolage-latin-wght-normal.woff2', 45 * 1024],
+  ['node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2', 'instrument-latin-wght-normal.woff2', 30 * 1024],
 ]
 for (const [source, name, cap] of fonts) {
   const target = path.join(output, name)

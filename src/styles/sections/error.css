@@ -1,14 +1,21 @@
 .error-page {
-  /* No side rail here: span both columns of the desktop body grid. */
+  /* No sidebar here: span both columns of the desktop body grid. */
   grid-column: 1 / -1;
-  justify-self: center;
+  grid-row: 1 / -1;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 1rem
+  gap: 1rem;
+  padding: 2rem 1rem
+}
+
+.error-page .code {
+  font: 800 clamp(5rem, 18vw, 11rem)/1 var(--display);
+  color: var(--accent);
+  margin: 0
 }
 
 .error-page h1 {

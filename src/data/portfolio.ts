@@ -15,19 +15,31 @@ export const personal = {
 } as const
 
 export const sections = [
-  { id: 'work', number: '01' },
-  { id: 'experience', number: '02' },
-  { id: 'about', number: '03' },
-  { id: 'skills', number: '04' },
-  { id: 'education', number: '05' },
-  { id: 'contact', number: '06' },
+  { id: 'work' },
+  { id: 'experience' },
+  { id: 'recommendation' },
+  { id: 'about' },
+  { id: 'skills' },
+  { id: 'education' },
+  { id: 'contact' },
 ] as const
+
+// The hero "cross-section": each layer names the tools used at that depth and links to the experience bullets
+// that belong to it (bullet numbers refer to experience.solar.bN). Every bullet appears in exactly one layer.
+export const layers = [
+  { id: 'browser', tools: ['HTML5', 'CSS3', 'Responsive Design'], bullets: [6] },
+  { id: 'interface', tools: ['React', 'Next.js', 'Angular', 'Tailwind CSS'], bullets: [1] },
+  { id: 'api', tools: ['Node.js', 'FastAPI', 'Laravel', 'Express', 'Hono.js'], bullets: [3, 4] },
+  { id: 'data', tools: ['PostgreSQL', 'MySQL', 'MongoDB'], bullets: [2] },
+  { id: 'delivery', tools: ['Docker', 'Nginx', 'Git'], bullets: [5] },
+] as const
+
+// Screens captured from the public Pulse demo (sample data). Sources: assets-src/projects/pulse-tour/.
+export const pulseScreens = ['overview', 'users', 'team', 'billing', 'command', 'dark'] as const
 
 export const projects = [
   {
     id: 'pulse',
-    image: 'pulse',
-    imageExt: 'png', // format of the original; used as the <img> fallback behind WebP
     tools: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Stripe', 'Tailwind CSS'],
     // Only projects with a public URL get a link. The source repository is private, so there is no source link.
     demo: 'https://pulse-dashboard-theta-swart.vercel.app/',
@@ -35,7 +47,7 @@ export const projects = [
 ] as const
 
 export const experiences = [
-  { id: 'solar', company: 'FINAMAD', bullets: 6, stack: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Laravel', 'FastAPI', 'PostgreSQL', 'MySQL', 'Docker'] },
+  { id: 'solar', company: 'FINAMAD', stack: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Laravel', 'FastAPI', 'PostgreSQL', 'MySQL', 'Docker'] },
 ] as const
 
 export const skillGroups = [

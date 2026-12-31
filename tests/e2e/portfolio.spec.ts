@@ -82,7 +82,7 @@ test('hero fold gates in English and French', async ({ page }) => {
   }
 })
 
-test('open menu, details and error states are accessible', async ({ page }) => {
+test('open menu, project text and error states are accessible', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 })
   await page.goto('/fr')
   await page.getByRole('button', { name: 'Menu' }).click()
@@ -91,8 +91,7 @@ test('open menu, details and error states are accessible', async ({ page }) => {
 
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/')
-  await page.getByText('Details', { exact: false }).first().click()
-  await expect(page.locator('details').first()).toHaveAttribute('open', '')
+  await expect(page.locator('.proj-about')).toBeVisible()
   await page.goto('/?error=1#contact-status')
   await expect(page.locator('#contact-status')).toContainText('Your message wasn’t confirmed')
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([])

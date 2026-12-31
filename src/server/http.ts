@@ -18,7 +18,7 @@ export function applySecurityHeaders(request: Request, response: Response) {
   if (url.searchParams.has('sent') || url.searchParams.has('error')) {
     headers.set('Cache-Control', 'no-store')
     headers.delete('ETag')
-  } else if (url.pathname === '/' || url.pathname === '/fr' || url.pathname === '/fr/') {
+  } else if (['/', '/fr', '/fr/'].includes(url.pathname)) {
     headers.set('Cache-Control', 'public, max-age=0, must-revalidate')
     headers.delete('ETag')
   }

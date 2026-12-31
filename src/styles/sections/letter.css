@@ -1,0 +1,153 @@
+/* The recommendation: a paper preview on the home page and the full document on /recommendation.
+   Paper stays white in both themes, like the original. */
+.rec {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center
+}
+
+.rec>div {
+  min-width: 0
+}
+
+.rec h2 {
+  margin-bottom: 1.5rem
+}
+
+figure {
+  margin: 0 0 1.5rem
+}
+
+blockquote {
+  margin: 0;
+  font: 600 clamp(1.4rem, 2.4vw, 2rem)/1.25 var(--display);
+  letter-spacing: -.012em;
+  text-wrap: pretty
+}
+
+figcaption {
+  display: grid;
+  margin-top: 1.25rem;
+  color: var(--muted)
+}
+
+figcaption strong {
+  color: var(--text)
+}
+
+.sheet-link {
+  display: block;
+  text-decoration: none;
+  width: 100%;
+  max-width: 27rem;
+  justify-self: center
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+  aspect-ratio: 210/270;
+  overflow: hidden;
+  padding: 2rem 2rem 0;
+  background: #fff;
+  color: #16181f;
+  border-radius: .35rem;
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(15 23 54 / .45);
+  font-size: .82rem;
+  line-height: 1.55;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+  mask-image: linear-gradient(#000 78%, transparent)
+}
+
+.letterhead {
+  font-size: .8rem;
+  color: #5b6277;
+  border-bottom: 1px solid #c9ccd6;
+  padding-bottom: .75rem
+}
+
+.sheet-title {
+  font: 700 1.15rem var(--display);
+  color: #1b2a4a
+}
+
+.sheet-link:focus-visible {
+  outline-offset: 8px
+}
+
+.viewer h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1rem
+}
+
+.viewer-head {
+  max-width: 48rem;
+  margin: 0 auto 2.5rem
+}
+
+.viewer-head p {
+  color: var(--muted)
+}
+
+.paper {
+  max-width: 48rem;
+  margin: 0 auto;
+  background: #fff;
+  color: #16181f;
+  border-radius: .35rem;
+  padding: clamp(1.25rem, 6vw, 4rem);
+  box-shadow: 0 2rem 4rem -2rem rgb(15 23 54 / .4)
+}
+
+.paper .sheet-title {
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  margin-top: 1.5rem
+}
+
+.paper ul {
+  padding-inline-start: 1.2rem
+}
+
+.paper li {
+  margin-bottom: .6rem
+}
+
+.paper .signature {
+  margin: 2rem 0 0
+}
+
+.viewer-after {
+  max-width: 48rem;
+  margin: 2rem auto 0;
+  font-weight: 600
+}
+
+@media (min-width:960px) {
+  .rec {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 5rem
+  }
+
+  .rec>div {
+    grid-column: 2;
+    grid-row: 1
+  }
+
+  .rec>.sheet-link {
+    grid-column: 1;
+    grid-row: 1
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .sheet {
+    transform: rotate(-2deg);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1)
+  }
+
+  .sheet-link:hover .sheet,
+  .sheet-link:focus-visible .sheet {
+    transform: none
+  }
+}

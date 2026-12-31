@@ -1,22 +1,31 @@
 /* /seo page only. Colours, type and spacing come from the shared tokens. */
 .seo-actions {
-  margin: 1.5rem 0 1rem
+  margin: 1.75rem 0 1.25rem
 }
 
-.seo-note,
-.seo-intro {
+.hero h1:not(:has(.statement)) {
+  max-width: 18ch
+}
+
+.hero .lede+.seo-actions~.seo-note {
+  margin: 0;
+  font-size: .95rem
+}
+
+.seo-note {
   max-width: 68ch;
   margin: 1.5rem 0 0;
   color: var(--muted)
 }
 
 .seo-intro {
-  margin: 0 0 1.5rem
+  max-width: 68ch;
+  margin: 0 0 1.5rem;
+  color: var(--muted)
 }
 
-.hero .seo-note {
-  margin: 0;
-  font-size: .95rem
+.split .intro {
+  margin: -1rem 0 1rem
 }
 
 .seo-grid,
@@ -25,19 +34,19 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 1.5rem 2rem
+  gap: 2rem
 }
 
 .seo-grid li,
 .seo-steps li {
-  border-top: 1px solid var(--rule);
-  padding-top: .75rem
+  border-top: 2px solid var(--text);
+  padding-top: 1rem
 }
 
 .seo-grid p,
 .seo-steps p,
 .case>p {
-  margin: .35rem 0 0;
+  margin: .5rem 0 0;
   max-width: 68ch;
   color: var(--muted)
 }
@@ -56,28 +65,55 @@
 }
 
 .case {
-  border-top: 1px solid var(--rule);
-  padding: 1.25rem 0 1.5rem
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 3vw, 2rem)
 }
 
-.case>p.mono {
+.case+.case {
+  margin-top: 1rem
+}
+
+.case>p.kind {
   margin: 0 0 .35rem;
+  font-size: .9rem;
+  font-weight: 600;
   color: var(--subtle)
 }
 
 .case h3 {
-  font-size: 1.35rem;
-  text-wrap: balance
+  font-size: 1.5rem
 }
 
 .case h4 {
-  font: 600 1rem/1.3 var(--sans);
+  font-size: 1.05rem;
   margin: 1.25rem 0 0
+}
+
+.bullets {
+  margin: .6rem 0 0;
+  padding-inline-start: 1.1rem
+}
+
+.bullets li {
+  margin: .4rem 0;
+  max-width: 68ch;
+  color: var(--muted)
+}
+
+.proj-links {
+  margin: .75rem 0 0
+}
+
+.proj-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600
 }
 
 .case table {
   width: 100%;
-  max-width: 42rem;
   border-collapse: collapse;
   margin: 1.25rem 0 0;
   font-size: .95rem
@@ -85,7 +121,7 @@
 
 .case caption {
   text-align: start;
-  font-size: .85rem;
+  font-size: .875rem;
   color: var(--subtle);
   padding-bottom: .5rem
 }
@@ -104,10 +140,11 @@
 }
 
 .case td:last-child {
-  font-weight: 600
+  font-weight: 700
 }
 
 @media (min-width:760px) {
+
   .seo-grid,
   .seo-steps {
     grid-template-columns: 1fr 1fr
