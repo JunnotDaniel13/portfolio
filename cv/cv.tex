@@ -1,11 +1,12 @@
-% Presentable + VMock/ATS-Friendly 1-Page CV (Full-Page Balanced Layout)
-% Compile with: pdflatex cv.tex (or: tectonic cv.tex)
+
+% Galaxus-targeted CV
+% Compile with: pdflatex cv.tex
 \documentclass[10pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[default]{sourcesans} % fallback: \usepackage{lmodern}
-\usepackage[left=1.35cm,right=1.35cm,top=1.25cm,bottom=1.25cm]{geometry}
+\usepackage[default]{sourcesans}
+\usepackage[left=1.4cm,right=1.4cm,top=1.25cm,bottom=1.25cm]{geometry}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{hyperref}
 \usepackage{enumitem}
@@ -18,143 +19,187 @@
 \fi
 
 % ---------- Colours ----------
-\definecolor{accent}{HTML}{1F3A5F} % navy
-\definecolor{muted}{HTML}{555555}  % grey
+\definecolor{accent}{HTML}{1F3A5F}
+\definecolor{muted}{HTML}{555555}
 
-\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=accent,
+  linkcolor=accent
+}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\linespread{1.05}
+\linespread{1.02}
 
-% ---------- Section style ----------
+% ---------- Section styling ----------
 \titleformat{\section}
-  {\color{accent}\large\bfseries}{}{0pt}{\MakeUppercase}
-  [\vspace{-0.5em}{\color{accent}\rule{\linewidth}{0.6pt}}]
-\titlespacing*{\section}{0pt}{0.4em}{0.45em}
+  {\color{accent}\large\bfseries}
+  {}{0pt}{\MakeUppercase}
+  [\vspace{-0.45em}{\color{accent}\rule{\linewidth}{0.6pt}}]
 
-\setlist[itemize]{leftmargin=1.25em,itemsep=2.5pt,topsep=3pt,parsep=0pt,
-  label={\color{accent}\textbullet}}
+\titlespacing*{\section}{0pt}{0.55em}{0.35em}
 
-% \entry{Organisation}{Dates}{Role / Stack}{Location / Links}
+\setlist[itemize]{
+  leftmargin=1.2em,
+  itemsep=1.5pt,
+  topsep=2pt,
+  parsep=0pt,
+  label={\color{accent}\textbullet}
+}
+
+% ---------- Custom commands ----------
 \newcommand{\entry}[4]{%
-  {\bfseries #1} \hfill {\color{muted}#2}\\
-  {\color{accent}\itshape #3} \hfill {\color{muted}\small #4}\par
-  \vspace{1pt}}
+  {\bfseries #1}\hfill{\color{muted}#2}\\
+  {\color{accent}\itshape #3}\hfill{\color{muted}\small #4}\par
+  \vspace{1pt}
+}
 
 \newcommand{\sep}{\hspace{4pt}{\color{muted}|}\hspace{4pt}}
 
 \begin{document}
 
 % ---------- Header ----------
-\vspace*{-6pt}
 \begin{center}
-  {\fontsize{22}{26}\selectfont\bfseries\color{accent}
-    Jerenason Junnot Daniel}\\[3pt]
-  {\large\bfseries\color{muted} Full-Stack Web Developer}\\[4pt]
+  {\fontsize{21}{25}\selectfont\bfseries\color{accent}
+    Jerenason Junnot Daniel}\\[2pt]
+  {\large\bfseries\color{muted}
+    Full-Stack Software Engineer}\\[4pt]
   {\small
     Antananarivo, Madagascar\sep
     +261 34 07 677 91\sep
-    \href{mailto:jerenasonjunnot@gmail.com}{jerenasonjunnot@gmail.com}\\[2pt]
-    \href{https://junnotdaniel.vercel.app}{junnotdaniel.vercel.app}\sep
-    \href{https://www.linkedin.com/in/junnot-daniel}{linkedin.com/in/junnot-daniel}\sep
-    \href{https://github.com/junnotdaniel13}{github.com/junnotdaniel13}}
+    \href{mailto:jerenasonjunnot@gmail.com}
+    {jerenasonjunnot@gmail.com}\\[2pt]
+    \href{https://junnotdaniel.vercel.app}
+    {Portfolio}\sep
+    \href{https://www.linkedin.com/in/junnot-daniel}
+    {LinkedIn}\sep
+    \href{https://github.com/junnot-daniel}
+    {GitHub}
+  }
 \end{center}
-\vspace{-6pt}
 
-\vfill
+\vspace{-4pt}
 
 % ---------- Summary ----------
-% \section*{Summary}
-% Full-Stack Web Developer with 3+ years of experience building and shipping
-% production web applications using TypeScript, React, Next.js, Node.js, and
-% FastAPI. Engineered and maintained 6+ customer-facing platforms for an
-% international renewable energy company, including financial simulation
-% engines, B2B administrative portals, automated PDF reporting, and
-% notification services. Experienced in owning features end to end from
-% database design to cloud deployment in remote, cross-functional teams.
+\section*{Professional Summary}
 
-% ---------- Education ----------
-\section*{Education}
-\entry{Brigham Young University--Idaho (BYU-Pathway Worldwide)}{Expected Dec 2027}%
-{B.S. in Software Development}{Online}
-{\small\color{muted}\textbf{Relevant Coursework:} Object-Oriented
-Programming, Software Design, Web Frontend Development, Database Design \&
-SQL.}\par
-\vspace{5pt}
-
-\entry{Higher Institute of Computer Science and Business Management (ISIME)}%
-{Oct 2019 -- Nov 2022}{Diploma in Computer Science}{Antananarivo, Madagascar}
-
-\vfill
+Full-Stack Software Engineer with 3+ years of professional experience
+building and maintaining production web applications across renewable
+energy and SaaS. Experienced in TypeScript, React, Next.js, Python,
+FastAPI, Node.js, and SQL, with hands-on contributions spanning
+interactive applications, REST APIs, authentication, financial
+simulations, data-driven dashboards, and third-party integrations.
+Able to take features from requirements through implementation and
+delivery, with a strong interest in reliable AI-powered applications
+and agent platforms.
 
 % ---------- Experience ----------
 \section*{Professional Experience}
-\entry{FINAMAD}{May 2023 -- Present}%
-{Full-Stack Web Developer}{Antananarivo, Madagascar}
-\begin{itemize}
-  \item Engineered commercial solar leasing platforms featuring a 20-year
-        energy indexation simulator and ROI calculator, reducing customer
-        quote turnaround time by \textbf{35\%}.
-  \item Spearheaded the development of B2B administrative portals to manage
-        enterprise simulations, equipment inventory, and \textbf{500+} lease
-        contracts across their full lifecycle.
-  \item Architected token-based JWT authentication and automated PDF report
-        generation services adopted by \textbf{100+} international solar
-        installers to export feasibility reports.
-  \item Developed a supplier management dashboard and asynchronous
-        notification service using Node.js and FastAPI, accelerating new
-        supplier onboarding by \textbf{20\%}.
-  \item Led the end-to-end delivery of a field audit scheduling application,
-        enabling engineering teams to coordinate site inspections and
-        optimize solar panel placement.
-  \item Optimized frontend rendering and REST API calls across two
-        high-traffic web portals by refactoring reusable React components,
-        reducing page load time by \textbf{15\%}.
-\end{itemize}
-\vspace{2pt}
-{\small\color{muted}\textbf{Stack:} TypeScript, React, Next.js, Node.js, Laravel, 
-FastAPI, PostgreSQL, MySQL, Docker}
 
-\vfill
+\entry{FINAMAD -- Solar Transit Ltd}
+{May 2023 -- Dec 2026}
+{Full-Stack Software Developer}
+{Antananarivo, Madagascar}
+
+\begin{itemize}
+  \item Contributed to the development of commercial solar leasing
+  platforms featuring a 20-year energy indexation simulator and ROI
+  calculator, reducing customer quote turnaround time by
+  \textbf{35\%}.
+
+  \item Served as one of two principal developers on a solar design
+  and simulation platform, contributing to interactive roof and
+  solar-panel placement, obstacle handling, React Three Fiber
+  visualization, and PVGIS integration through Python and FastAPI.
+
+  \item Developed B2B administrative portals for enterprise
+  simulations, equipment inventory, and more than \textbf{500}
+  lease contracts across their lifecycle.
+
+  \item Implemented JWT authentication and automated PDF reporting
+  services used by more than \textbf{100} international solar
+  installers for feasibility reports.
+
+  \item Built supplier management dashboards and asynchronous
+  notification services with Node.js and FastAPI, helping reduce
+  supplier onboarding time by \textbf{20\%}.
+
+  \item Improved frontend rendering and REST API interactions across
+  two web portals through reusable React components and performance
+  optimization, reducing page load time by \textbf{15\%}.
+\end{itemize}
+
+{\small\color{muted}
+\textbf{Technologies:} TypeScript, JavaScript, React, Next.js,
+Node.js, Python, FastAPI, NestJS, Laravel, PostgreSQL, MySQL, Docker
+}
 
 % ---------- Projects ----------
-\section*{Projects}
-\entry{Pulse -- Multi-Tenant SaaS Analytics Platform}{Jan 2026 -- Apr 2026}%
-{Next.js, TypeScript, Supabase, Stripe, Tailwind CSS}%
-{\href{https://pulse-dashboard-theta-swart.vercel.app/}{Live Demo}\sep
- \href{https://github.com/junnot-daniel}{GitHub}}
-\begin{itemize}
-  \item Designed and built a multi-tenant SaaS dashboard with real-time
-        revenue metrics, 30-day interactive charts, and role-based team
-        invitation workflows.
-  \item Integrated Stripe subscription webhooks and secured tenant data with
-        PostgreSQL Row-Level Security in Supabase, maintaining API query
-        latency under \textbf{200ms}.
-\end{itemize}
-\vspace{5pt}
+\section*{Selected Projects}
 
-\entry{AI-Powered Personal Finance REST API}{May 2025 -- Aug 2025}%
-{Node.js, TypeScript, OpenAI API, MongoDB, Docker, Nginx}%
-{\href{https://github.com/junnot-daniel}{GitHub}}
+\entry{AI-Powered Personal Finance REST API}
+{May 2025 -- Aug 2025}
+{Backend Development}
+{Node.js, TypeScript, OpenAI API, MongoDB, Docker}
+
 \begin{itemize}
-  \item Initiated and built a backend REST API for a mobile finance
-        application that uses OpenAI models to categorize transactions and
-        generate personalized budget insights.
-  \item Deployed containerized services with Docker on a Linux VPS behind
-        Nginx and added compound MongoDB indexes to keep response times
-        under \textbf{150ms}.
+  \item Built REST API functionality for a mobile finance application,
+  integrating OpenAI models to categorize transactions and generate
+  personalized budget insights.
+  \item Containerized and deployed services on a Linux VPS using
+  Docker and Nginx; optimized MongoDB queries with compound indexes.
 \end{itemize}
 
-\vfill
+\vspace{2pt}
+
+\entry{Pulse -- Multi-Tenant SaaS Analytics Platform}
+{Jan 2026 -- Apr 2026}
+{Full-Stack Development}
+{\href{https://pulse-dashboard-theta-swart.vercel.app/}
+{Live Demo}}
+
+\begin{itemize}
+  \item Built a multi-tenant analytics dashboard with revenue metrics,
+  interactive charts, and role-based team invitation workflows.
+  \item Integrated Stripe subscription webhooks and PostgreSQL
+  Row-Level Security through Supabase to isolate tenant data.
+\end{itemize}
 
 % ---------- Skills ----------
 \section*{Technical Skills}
-\textbf{Languages:} TypeScript, JavaScript, Python, PHP, SQL, HTML5, CSS3\\[2.5pt]
-\textbf{Frontend:} React, Next.js, Angular, Tailwind CSS, Responsive UI Design\\[2.5pt]
-\textbf{Backend:} Node.js, Express, FastAPI, Laravel, REST APIs, JWT Authentication\\[2.5pt]
-\textbf{Databases:} PostgreSQL, MySQL, MongoDB, Supabase (Row-Level Security)\\[2.5pt]
-\textbf{DevOps \& Integrations:} Docker, Nginx, Linux VPS, Git, GitHub, Postman, Figma, Stripe API, OpenAI API
+
+\textbf{Languages:} TypeScript, JavaScript, Python, PHP, SQL,
+HTML5, CSS3\\[2pt]
+\textbf{Frontend:} React, Next.js, Angular, Tailwind CSS,
+React Three Fiber, Responsive UI Design\\[2pt]
+\textbf{Backend:} Node.js, NestJS, Express, FastAPI, Laravel,
+REST APIs, JWT Authentication\\[2pt]
+\textbf{Data:} PostgreSQL, MySQL, MongoDB, Supabase,
+Data Modeling, SQL Queries\\[2pt]
+\textbf{Integrations \& Delivery:} OpenAI API, Stripe API,
+Docker, Nginx, Linux, Git, GitHub, Postman
+
+% ---------- Education ----------
+\section*{Education}
+
+\entry{BYU-Pathway Worldwide / BYU-Idaho}
+{2024 -- Present}
+{Studies toward B.S. in Software Development}
+{Online}
+
+{\small\color{muted}
+Relevant coursework: Object-Oriented Programming, Software Design,
+Web Frontend Development, Database Design and SQL.
+}\par
+
+\vspace{3pt}
+
+\entry{Higher Institute of Computer Science and Business Management
+(ISIME)}
+{2019 -- 2022}
+{Diploma in Computer Science}
+{Antananarivo, Madagascar}
 
 \end{document}
